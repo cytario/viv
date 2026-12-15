@@ -1,30 +1,68 @@
-# Viv [![npm version](https://badge.fury.io/js/%40hms-dbmi%2Fviv.svg)](https://badge.fury.io/js/%40hms-dbmi%2Fviv) [![package documenation](https://img.shields.io/badge/package-documentation-blue)](http://viv.gehlenborglab.org)
+# Viv (Cytario fork)
+
+[![npm version](https://img.shields.io/npm/v/@cytario/viv)](https://www.npmjs.com/package/@cytario/viv)
 
 A WebGL-powered toolkit for interactive visualization of high-resolution, multiplexed bioimaging datasets.
 
 <p align="center">
-<img src="https://github.com/hms-dbmi/viv/raw/main/sites/docs/src/3d-slicing.gif" alt="Interactive volumetric view in web browser; sliders control visible planes." width="400"/> <img src="https://github.com/hms-dbmi/viv/raw/main/sites/docs/src/glomerular-lens.png" alt="Multi-channel rendering of high-resolution microscopy dataset" width="400"/>
+<img src="./sites/docs/src/3d-slicing.gif" alt="Interactive volumetric view in web browser; sliders control visible planes." width="400"/> <img src="./sites/docs/src/glomerular-lens.png" alt="Multi-channel rendering of high-resolution microscopy dataset" width="400"/>
 </p>
 
-## About
+## About this fork
+
+This repository is a fork of [Viv](https://github.com/hms-dbmi/viv) by the
+[Gehlenborg Lab](https://gehlenborglab.org/) at Harvard Medical School, maintained
+by [Cytario](https://cytario.com).
+
+Viv is used in production by many groups, and upstream maintenance is best-effort.
+Upstream releases have fallen behind the [deck.gl](https://deck.gl) and
+[luma.gl](https://luma.gl) versions Viv's renderers are built on, which is a
+recurring source of friction for downstream applications.
+
+This fork aims to keep a maintained Viv available to everyone:
+
+- Track current deck.gl and luma.gl releases, and release compatibility fixes
+  rather than waiting on upstream.
+- Publish on every merge to `main`.
+- Keep Viv's public API, so the package is a drop-in for `@hms-dbmi/viv`.
+
+The fork is published as [`@cytario/viv`](https://www.npmjs.com/package/@cytario/viv)
+on the public npm registry, under the same MIT license as upstream.
+
+Upstream Viv remains the canonical project. Features and broader improvements
+belong upstream; this fork is for staying current with the rendering stack.
+
+## Acknowledgements
+
+Viv was created by Trevor Manz and Ilan Gold in the
+[Gehlenborg Lab](https://gehlenborglab.org/) at Harvard Medical School, with
+contributions from the Vanderbilt University and Indiana University teams listed
+in [`CITATION.cff`](./CITATION.cff).
+
+If you use Viv in your research, please cite the paper:
+
+> Trevor Manz, Ilan Gold, Nathan Heath Patterson, Chuck McCallum, Mark S Keller, Bruce W Herr II, Katy Börner, Jeffrey M Spraggins, Nils Gehlenborg,
+> "[Viv: multiscale visualization of high-resolution multiplexed bioimaging data on the web](https://www.nature.com/articles/s41592-022-01482-7)."
+> **Nature Methods** (2022), [doi:10.31219/10.1038/s41592-022-01482-7](https://doi.org/10.1038/s41592-022-01482-7)
+
+Thanks also to the [deck.gl](https://deck.gl) and [luma.gl](https://luma.gl) teams,
+whose rendering stack Viv builds on.
+
+## About Viv
 
 Viv is a JavaScript library for rendering OME-TIFF and OME-NGFF (Zarr) directly in the browser.
 The rendering components of Viv are packaged as [deck.gl](https://deck.gl) layers, making it
 easy to compose with [existing layers](https://deck.gl/docs/api-reference/layers)
 to create rich interactive visualizations.
 
-More details and related work can be found in our paper and original [preprint](https://osf.io/wd2gu/). Please cite our paper in your research:
-
-> Trevor Manz, Ilan Gold, Nathan Heath Patterson, Chuck McCallum, Mark S Keller, Bruce W Herr II, Katy Börner, Jeffrey M Spraggins, Nils Gehlenborg,
-> "[Viv: multiscale visualization of high-resolution multiplexed bioimaging data on the web](https://www.nature.com/articles/s41592-022-01482-7)."
-> **Nature Methods** (2022), [doi:10.31219/10.1038/s41592-022-01482-7](https://doi.org/10.1038/s41592-022-01482-7)
+More details and related work can be found in our paper and original [preprint](https://osf.io/wd2gu/).
 
 ## 💻 Related Software
 
-| Screenshot   |     Description    |
-:-------------------------:|:-------------------------:
-<img src="https://github.com/hms-dbmi/viv/raw/main/sites/docs/src/avivator-browser.png" alt="Avivator viewer running in Chrome"/> | [**Avivator**](http://avivator.gehlenborglab.org) <br> A lightweight viewer for local and remote datasets. The source code is include in this repository under `avivator/`. See our [🎥 video tutorial](https://www.youtube.com/watch?v=_GES8BTzyWc) to learn more.
-<img src="https://github.com/hms-dbmi/viv/raw/main/sites/docs/src/vizarr-browser.png" alt="Vizarr viewer running in Jupyter Notebook"/> | [**Vizarr**](https://github.com/hms-dbmi/vizarr) <br> A minimal, purely client-side program for viewing OME-NGFF and other Zarr-based images. Vizarr supports a Python backend using the [imjoy-rpc](https://github.com/imjoy-team/imjoy-rpc), allowing it to not only function as a standalone application but also directly embed in Jupyter or Google Colab Notebooks.
+| Description |
+|-------------|
+| [**Avivator**](http://avivator.gehlenborglab.org) — A lightweight viewer for local and remote datasets, maintained upstream. |
+| [**Vizarr**](https://github.com/hms-dbmi/vizarr) — A minimal, purely client-side program for viewing OME-NGFF and other Zarr-based images, with a Python backend via [imjoy-rpc](https://github.com/imjoy-team/imjoy-rpc) for embedding in Jupyter or Google Colab Notebooks. |
 
 ## 💥 In Action
 
@@ -40,69 +78,70 @@ More details and related work can be found in our paper and original [preprint](
 
 Viv's data loaders support **OME-NGFF** (Zarr), **OME-TIFF**, and **Indexed OME-TIFF**\*.
 We recommend converting proprietrary file formats to open standard formats via the
-`bioformats2raw` + `raw2ometiff` pipeline. Non-pyramidal datasets are also supported 
+`bioformats2raw` + `raw2ometiff` pipeline. Non-pyramidal datasets are also supported
 provided the individual texture can be uploaded to the GPU (< `4096 x 4096` in pixel size).
 
 Please see the [tutorial](./sites/docs/tutorial/README.md) for more information.
 
 > \*We describe **Indexed OME-TIFF** in our paper as an optional enhancement to provide
 > efficient random chunk access for OME-TIFF. Our approach substantially improves chunk
-> load times for OME-TIFF datasets with large Z, C, or T dimensions that otherwise may 
+> load times for OME-TIFF datasets with large Z, C, or T dimensions that otherwise may
 > incur long latencies due to seeking. More information on generating an IFD index (JSON) can
 > be found in our tutorial or [documentation](http://viv.gehlenborglab.org/#data-preparation).
 
 ## 💽 Installation
 
 ```bash
-$ npm install @hms-dbmi/viv
+npm install @cytario/viv
 ```
 
 You will also need to install [deck.gl](https://deck.gl) and other `peerDependencies` manually.
-This step prevent users from installing multiple versions of deck.gl in their projects.
+This step prevents you from installing multiple versions of deck.gl in your project.
 
 ```bash
-$ npm install deck.gl @luma.gl/core
+npm install deck.gl @luma.gl/core
 ```
 
 Breaking changes may happen on the minor version update.
-Please see the [changelog](https://github.com/hms-dbmi/viv/blob/main/packages/main/CHANGELOG.md) for information.
+Please see the [releases](https://github.com/cytario/viv/releases) for the changelog.
 
 ## 📖 Documentation
 
-Detailed API information and example sippets can be found in our [documentation](http://viv.gehlenborglab.org).
+Detailed API information and example snippets can be found in our [documentation](http://viv.gehlenborglab.org).
+API documentation for this fork is built from `sites/docs`.
 
-## 🏗️  Development
+## 🏗️ Development
 
-This repo is a monorepo using pnpm workspaces. The package manager used to install and link dependencies _must_ be [`pnpm`](https://pnpm.io/).
+This repo is a monorepo using [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces).
+The package manager used to install and link dependencies _must_ be `npm`.
 
-Each folder under `packages/` are a published as a separate packages on npm under the `@vivjs` scope. The top-level package `@hms-dbmi/viv` exports from these dependencies.
+The published package is `@cytario/viv` (under `packages/main`); the other folders
+under `packages/` are internal workspaces whose sources are bundled into it.
 
-To develop and test the `@hms-dbmi/viv` package:
+1. Run `npm install` in the `viv` root folder
+2. Run `npm run build` to build all workspaces
+3. Run `npm test` to run all tests
+4. Run `npm run lint` to check formatting and lint rules
 
-1. Run `pnpm install` in `viv` root folder
-2. Run `pnpm dev` to start a development server
-3. Download OME-Zarr files used as test fixtures - see [./packages/loaders/tests/fixtures/ome-zarr/README.md](./packages/loaders/tests/fixtures/ome-zarr/README.md).
-4. Run `pnpm test` to run all tests (or specific, e.g., `pnpm test --filter=@vivjs/layers`)
-
-## 🛠️  Build
-
-To build viv's documentation and the Avivator website (under `sites/`), run:
+## 🛠️ Build
 
 ```sh
-pnpm build # all packages, avivator, and documentation
-pnpm --filter "avivator" build # build a specific package or site
+npm run build
+```
+
+To build viv's documentation (under `sites/docs`), run:
+
+```sh
+npm run build --workspace docs
 ```
 
 ## 📄 Sending PRs and making releases
 
-For changes to be reflected in package changelogs, run `npx changeset` and follow the prompts.
-
-> Note not every PR requires a changeset. Since changesets are focused on releases and changelogs, changes to the repository that don't effect these won't need a changeset (e.g., documentation, tests).
-
-The [Changesets GitHub Action](https://github.com/changesets/action) will create and update a PR that applies changesets versions of `@vivjs/` packages to NPM.
-
-Note: If the release includes a new NPM package (e.g., `@vivjs/new-thing`), [OIDC trusted publishing](https://docs.npmjs.com/trusted-publishers) must first be configured via NPM (see [discussion](https://github.com/orgs/community/discussions/181927)).
+Releases are automated with [semantic-release](https://semantic-release.gitbook.io/semantic-release/)
+from [Conventional Commits](https://www.conventionalcommits.org/) on `main`. Every merge
+that carries a releasable commit type publishes a new `@cytario/viv` version to npm and a
+matching GitHub release. There is no manual version bump.
 
 ## 🌎 Browser Support
 
-Viv supports coverage across Safari, Firefox, Chrome, and Edge. Please [file an issue](https://github.com/hms-dbmi/viv/issues/new) if you find a browser in which Viv does not work.
+Viv supports coverage across Safari, Firefox, Chrome, and Edge. Please [file an issue](https://github.com/cytario/viv/issues/new) if you find a browser in which Viv does not work.

@@ -19,8 +19,5 @@
 .vscode
 *.tgz
 
-.pnpm-debug.log
-
-**/.pnpm-store/*
-# auto-generated via `pnpm --filter=@viv/extensions prepare`
+# auto-generated via `packages/extensions/prepare.mjs`
 packages/extensions/src/generated-colormaps.js

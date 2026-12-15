@@ -1,21 +1,24 @@
-# @hms-dbmi/viv
+# @cytario/viv
 
 > A WebGL-powered toolkit for interactive visualization of high-resolution, multiplexed bioimaging datasets.
 
-[![npm version](https://badge.fury.io/js/%40hms-dbmi%2Fviv.svg)](https://badge.fury.io/js/%40hms-dbmi%2Fviv) [![package documenation](https://img.shields.io/badge/package-documentation-blue)](http://viv.gehlenborglab.org)
+[![npm version](https://img.shields.io/npm/v/@cytario/viv)](https://www.npmjs.com/package/@cytario/viv)
 
-<p align="center">
-<img src="https://github.com/hms-dbmi/viv/raw/main/sites/docs/src/3d-slicing.gif" alt="Interactive volumetric view in web browser; sliders control visible planes." width="400"/> <img src="https://github.com/hms-dbmi/viv/raw/master/sites/docs/src/glomerular-lens.png" alt="Multi-channel rendering of high-resolution microscopy dataset" width="400"/>
-</p>
+Maintained fork of [Viv](https://github.com/hms-dbmi/viv) by the
+[Gehlenborg Lab](https://gehlenborglab.org/) at Harvard Medical School. It tracks
+current [deck.gl](https://deck.gl) and [luma.gl](https://luma.gl) releases and is
+released automatically from `main`. See the
+[repository README](https://github.com/cytario/viv#readme) for the fork's scope and
+acknowledgements.
 
 ## Installation
 
 ```sh
-npm install @hms-dbmi/viv
+npm install @cytario/viv
 ```
 
 You will also need to install [deck.gl](https://deck.gl) and other `peerDependencies` manually.
-This step prevent users from installing multiple versions of deck.gl in their projects.
+This step prevents you from installing multiple versions of deck.gl in your project.
 
 ```sh
 npm install deck.gl @luma.gl/core
@@ -23,4 +26,8 @@ npm install deck.gl @luma.gl/core
 
 ## Documentation
 
-Detailed API information and example sippets can be found in our [documentation](http://viv.gehlenborglab.org).
+Detailed API information and example snippets can be found in our [documentation](http://viv.gehlenborglab.org).
+
+## License
+
+MIT — see [LICENSE](https://github.com/cytario/viv/blob/main/LICENSE).
