@@ -7,7 +7,9 @@ import * as url from 'node:url';
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 
 export default {
-  input: path.resolve(__dirname, './node_modules/@hms-dbmi/viv/src/index.js'),
+  // The docs are generated from source so documentation.js can read the JSDoc;
+  // the workspace package's import entry is the built dist/ bundle.
+  input: path.resolve(__dirname, '../../packages/main/src/index.ts'),
   output: {
     file: path.resolve(__dirname, './dist/index.js'),
     format: 'esm'

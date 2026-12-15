@@ -1,45 +1,30 @@
 {
   "name": "@vivjs/views",
-  "version": "0.23.0",
-  "author": "Ilan Gold",
+  "version": "0.0.0-development",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hms-dbmi/viv.git"
+    "url": "git+https://github.com/cytario/viv.git"
   },
   "license": "MIT",
-  "homepage": "https://github.com/hms-dbmi/viv#readme",
+  "homepage": "https://github.com/cytario/viv#readme",
   "main": "src/index.js",
   "types": "src/index.js",
-  "publishConfig": {
-    "main": "dist/index.mjs",
-    "types": "dist/index.d.ts",
-    "sideEffects": false
-  },
-  "files": [
-    "dist"
-  ],
   "scripts": {
-    "build": "unbuild",
     "test": "vitest --run"
   },
   "peerDependencies": {
-    "@deck.gl/core": "catalog:",
-    "@deck.gl/layers": "catalog:",
-    "@luma.gl/core": "catalog:",
-    "@luma.gl/engine": "catalog:",
-    "@luma.gl/shadertools": "catalog:",
-    "@luma.gl/webgl": "catalog:"
+    "@deck.gl/core": "~9.4.0",
+    "@deck.gl/layers": "~9.4.0",
+    "@luma.gl/core": "~9.4.0",
+    "@luma.gl/engine": "~9.4.0",
+    "@luma.gl/shadertools": "~9.4.0",
+    "@luma.gl/webgl": "~9.4.0"
   },
   "dependencies": {
-    "@math.gl/core": "catalog:",
-    "@vivjs/layers": "workspace:*",
-    "@vivjs/loaders": "workspace:*",
-    "math.gl": "catalog:"
+    "@math.gl/core": "^4.0.1",
+    "@vivjs/layers": "*",
+    "@vivjs/loaders": "*",
+    "math.gl": "^4.0.1"
   },
-  "unbuild": {
-    "entries": [
-      "src/index"
-    ],
-    "declaration": true
-  }
+  "private": true
 }

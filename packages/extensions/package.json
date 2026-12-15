@@ -1,48 +1,28 @@
 {
   "name": "@vivjs/extensions",
-  "version": "0.23.0",
-  "author": "Ilan Gold",
+  "version": "0.0.0-development",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hms-dbmi/viv.git"
+    "url": "git+https://github.com/cytario/viv.git"
   },
   "license": "MIT",
-  "homepage": "https://github.com/hms-dbmi/viv#readme",
+  "homepage": "https://github.com/cytario/viv#readme",
   "type": "module",
   "main": "src/index.js",
-  "publishConfig": {
-    "main": "dist/index.mjs",
-    "types": "dist/index.d.ts",
-    "sideEffects": false
-  },
-  "files": [
-    "dist"
-  ],
   "scripts": {
-    "build": "npm run prepare && unbuild",
     "prepare": "node prepare.mjs",
     "test": "vitest --run"
   },
   "peerDependencies": {
-    "@deck.gl/core": "catalog:",
-    "@luma.gl/shadertools": "catalog:"
+    "@deck.gl/core": "~9.4.0",
+    "@luma.gl/shadertools": "~9.4.0"
   },
   "dependencies": {
-    "@vivjs/constants": "workspace:*"
+    "@vivjs/constants": "*"
   },
   "devDependencies": {
-    "@vivjs/types": "workspace:*",
+    "@vivjs/types": "*",
     "glsl-colormap": "^1.0.1"
   },
-  "unbuild": {
-    "entries": [
-      "src/index"
-    ],
-    "declaration": true,
-    "failOnWarn": false,
-    "externals": [
-      "@luma.gl/shadertools",
-      "@math.gl/core"
-    ]
-  }
+  "private": true
 }

@@ -1,44 +1,29 @@
 {
   "name": "@vivjs/loaders",
-  "version": "0.23.0",
-  "author": "Ilan Gold",
+  "version": "0.0.0-development",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hms-dbmi/viv.git"
+    "url": "git+https://github.com/cytario/viv.git"
   },
   "license": "MIT",
-  "homepage": "https://github.com/hms-dbmi/viv#readme",
+  "homepage": "https://github.com/cytario/viv#readme",
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "publishConfig": {
-    "main": "dist/index.mjs",
-    "types": "dist/index.d.ts",
-    "sideEffects": false
-  },
-  "files": [
-    "dist"
-  ],
   "scripts": {
     "check": "tsc --noEmit",
-    "build": "unbuild",
     "test": "vitest --run"
   },
   "dependencies": {
-    "@vivjs/types": "workspace:*",
+    "@vivjs/types": "*",
     "geotiff": "^2.0.5",
     "lzw-tiff-decoder": "^0.1.1",
     "quickselect": "^2.0.0",
     "zarrita": "^0.5.4",
     "zod": "^3.22.4"
   },
-  "unbuild": {
-    "entries": [
-      "src/index"
-    ],
-    "declaration": true
-  },
   "devDependencies": {
     "xmldom": "^0.6.0"
-  }
+  },
+  "private": true
 }

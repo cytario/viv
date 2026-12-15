@@ -7,7 +7,6 @@
     "bundle": "rollup -c"
   },
   "dependencies": {
-    "@hms-dbmi/viv": "workspace:*",
     "@rollup/plugin-sucrase": "^5.0.2"
   },
   "devDependencies": {

@@ -1,34 +1,17 @@
 {
   "name": "@vivjs/constants",
-  "version": "0.23.0",
-  "author": "Ilan Gold",
+  "version": "0.0.0-development",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hms-dbmi/viv.git"
+    "url": "git+https://github.com/cytario/viv.git"
   },
   "license": "MIT",
-  "homepage": "https://github.com/hms-dbmi/viv#readme",
+  "homepage": "https://github.com/cytario/viv#readme",
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "publishConfig": {
-    "main": "dist/index.mjs",
-    "types": "dist/index.d.ts",
-    "sideEffects": false
-  },
-  "files": [
-    "dist"
-  ],
-  "scripts": {
-    "build": "unbuild"
-  },
   "dependencies": {
-    "@luma.gl/constants": "catalog:"
+    "@luma.gl/constants": "~9.4.0"
   },
-  "unbuild": {
-    "entries": [
-      "src/index"
-    ],
-    "declaration": true
-  }
+  "private": true
 }

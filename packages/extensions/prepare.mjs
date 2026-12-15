@@ -1,4 +1,5 @@
 import * as fsp from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import * as path from 'node:path';
 import * as url from 'node:url';
 
@@ -16,8 +17,11 @@ await fh.write(`\
 // \`packages/extensions/prepare.mjs\`. Do not modify directly.
 `);
 
-// Gather `glsl-colormap` files which follow the `<name>.glsl` pattern
-const dir = path.resolve(__dirname, 'node_modules', 'glsl-colormap');
+// Gather `glsl-colormap` files which follow the `<name>.glsl` pattern.
+// Resolved through Node so npm workspace hoisting is handled.
+const dir = path.dirname(
+  createRequire(import.meta.url).resolve('glsl-colormap/package.json')
+);
 const files = (await fsp.readdir(dir)).filter(fname => fname.endsWith('.glsl'));
 
 console.log(`Writing each ${YELLOW}\`glsl-colormap\`${RESET} to ${outfile}\n`);
