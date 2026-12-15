@@ -2,15 +2,15 @@
 
 > **WARNING - Breaking Changes**: If you have custom extensions, see the [Migration Guide](#migration-guide) below for important changes to support dynamic channel counts and deck.gl v9 UBO.
 
-Viv's shaders in 2D can be modified via [deck.gl shader hooks](https://deck.gl/docs/developer-guide/custom-layers/writing-shaders#standard-shader-hooks). The `LensExtension`, `AdditiveColormapExtension`, and `ColorPaletteExtension` (default) in Viv [implement shader hooks](https://github.com/hms-dbmi/viv/tree/main/src/extensions). In Viv you should extend `VivLayerExtension` from `@vivjs/extensions` (a thin wrapper around deck.gl's `LayerExtension`) and return shader modules that inject into one of the following hooks.
+Viv's shaders in 2D can be modified via [deck.gl shader hooks](https://deck.gl/docs/developer-guide/custom-layers/writing-shaders#standard-shader-hooks). The `LensExtension`, `AdditiveColormapExtension`, and `ColorPaletteExtension` (default) in Viv [implement shader hooks](https://github.com/cytario/viv/tree/main/packages/extensions). In Viv you should extend `VivLayerExtension` from `@cytario/viv` (a thin wrapper around deck.gl's `LayerExtension`) and return shader modules that inject into one of the following hooks.
 
 #### Viv shader extensions (`VivLayerExtension`)
 
 Custom shader behavior in Viv is implemented by subclassing `VivLayerExtension` and implementing `getVivShaderTemplates()`, which will be internally called `getShader()`:
 
 ```js
-import { VivLayerExtension } from '@vivjs/extensions';
-import { VIV_CHANNEL_INDEX_PLACEHOLDER as I } from '@vivjs/constants';
+import { VivLayerExtension } from '@cytario/viv';
+import { VIV_CHANNEL_INDEX_PLACEHOLDER as I } from '@cytario/viv';
 
 class MyExtension extends VivLayerExtension {
   getVivShaderTemplates() {
@@ -172,7 +172,7 @@ const shaderModule = {
 **New style (UBO with per-channel uniforms):**
 
 ```js
-import { VIV_CHANNEL_INDEX_PLACEHOLDER as I } from '@vivjs/constants';
+import { VIV_CHANNEL_INDEX_PLACEHOLDER as I } from '@cytario/viv';
 
 const shaderModule = {
   name: 'my-custom-extension',
@@ -217,7 +217,7 @@ Manual declarations like `color0`, `color1`, ... without using the placeholder a
 
 ### VivLayerExtension responsibilities and channel index expansion
 
-Viv supports a channel index placeholder for generating per-channel shader code. Use `VIV_CHANNEL_INDEX_PLACEHOLDER` from `@vivjs/constants` in your shader strings, and Viv will expand lines containing it for each channel.
+Viv supports a channel index placeholder for generating per-channel shader code. Use `VIV_CHANNEL_INDEX_PLACEHOLDER` from `@cytario/viv` in your shader strings, and Viv will expand lines containing it for each channel.
 
 When using Viv layers together with `VivLayerExtension`:
 
@@ -233,7 +233,7 @@ When using Viv layers together with `VivLayerExtension`:
 **Critical:** Only put the placeholder in lines you want replicated. For array initializers, put the array declaration on separate lines from the elements:
 
 ```js
-import { VIV_CHANNEL_INDEX_PLACEHOLDER as I } from '@vivjs/constants';
+import { VIV_CHANNEL_INDEX_PLACEHOLDER as I } from '@cytario/viv';
 
 const shader = `
   float intensity${I} = float(texture(channel${I}, vTexCoord).r);
@@ -261,7 +261,7 @@ Do **not** put the placeholder on the same line as the array declaration – tha
 Use the placeholder for code that genuinely cannot use arrays (sampler declarations, texture reads, individual variable declarations). For processing logic, collect values into an array and iterate with `NUM_CHANNELS`:
 
 ```js
-import { VIV_CHANNEL_INDEX_PLACEHOLDER as I } from '@vivjs/constants';
+import { VIV_CHANNEL_INDEX_PLACEHOLDER as I } from '@cytario/viv';
 
 const shader = `
   // Per-channel expansion for things that can't be arrays
