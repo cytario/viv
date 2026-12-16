@@ -1,4 +1,4 @@
-# Viv (Cytario fork)
+# Viv (cytario fork)
 
 [![npm version](https://img.shields.io/npm/v/@cytario/viv)](https://www.npmjs.com/package/@cytario/viv)
 
@@ -12,12 +12,10 @@ A WebGL-powered toolkit for interactive visualization of high-resolution, multip
 
 This repository is a fork of [Viv](https://github.com/hms-dbmi/viv) by the
 [Gehlenborg Lab](https://gehlenborglab.org/) at Harvard Medical School, maintained
-by [Cytario](https://cytario.com).
+by [cytario](https://cytario.com).
 
-Viv's renderers are built on [deck.gl](https://deck.gl) and [luma.gl](https://luma.gl),
-and downstream applications need to follow those releases. This fork publishes
-Viv's packages built against the current deck.gl and luma.gl versions, so they can
-be used across that release cadence:
+This fork develops independently of upstream and aims to move faster: deck.gl and
+luma.gl releases are picked up promptly, and improvements can land here directly.
 
 - Track current deck.gl and luma.gl releases and publish the matching builds.
 - Release on every merge to `main`.
@@ -25,9 +23,6 @@ be used across that release cadence:
 
 The fork is published as [`@cytario/viv`](https://www.npmjs.com/package/@cytario/viv)
 on the public npm registry, under the same MIT license as upstream.
-
-Upstream Viv remains the canonical project. Features and broader improvements
-belong upstream; this fork is for staying current with the rendering stack.
 
 ## Acknowledgements
 

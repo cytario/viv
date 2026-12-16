@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "Viv"
-note: "Cytario fork of Viv. The software and the cited paper originate from the Gehlenborg Lab at Harvard Medical School; this repository carries maintenance and dependency updates on top."
+note: "cytario fork of Viv. The software and the cited paper originate from the Gehlenborg Lab at Harvard Medical School; this repository carries maintenance and dependency updates on top."
 authors:
   - given-names: "Trevor"
     family-names: "Manz"
