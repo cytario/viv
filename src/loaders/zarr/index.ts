@@ -23,7 +23,9 @@ export async function loadOmeZarr(
   source: string,
   options: Partial<ZarrOptions & { type: 'multiscales' }> = {}
 ) {
-  const store = new FetchStore(source, options.fetchOptions);
+  const store = new FetchStore(source, {
+    overrides: options.fetchOptions
+  });
 
   if (options?.type !== 'multiscales') {
     throw Error('Only multiscale OME-Zarr is supported.');
@@ -43,7 +45,9 @@ async function _DEPRECATED_loadBioformatsZarrWithPaths(
 ) {
   if (typeof source === 'string') {
     const url = source.endsWith('/') ? source.slice(0, -1) : source;
-    const store = new FetchStore(`${url}/${zarrDir}`, options.fetchOptions);
+    const store = new FetchStore(`${url}/${zarrDir}`, {
+      overrides: options.fetchOptions
+    });
     const xmlSource = await fetch(
       `${url}/${metadataPath}`,
       options.fetchOptions
