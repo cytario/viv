@@ -16,8 +16,7 @@
     [
       "@semantic-release/npm",
       {
-        "npmPublish": true,
-        "pkgRoot": "packages/main"
+        "npmPublish": true
       }
     ],
     "@semantic-release/github"

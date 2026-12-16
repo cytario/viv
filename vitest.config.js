@@ -6,6 +6,7 @@ export default defineConfig({
     setupFiles: [resolve(__dirname, './vitest.setup.js')],
     globals: true,
     environment: 'jsdom',
+    include: ['tests/**/*.{spec,test}.{js,ts,jsx,tsx}'],
     deps: {
       optimizer: {
         web: {

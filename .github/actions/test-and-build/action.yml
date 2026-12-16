@@ -1,5 +1,5 @@
 name: Test and build
-description: Install deps, lint, test, and build the @cytario/viv package
+description: Install deps, lint, typecheck, test, and build the @cytario/viv package
 
 runs:
   using: composite
@@ -19,6 +19,10 @@ runs:
     - name: Lint
       shell: bash
       run: npm run lint
+
+    - name: Typecheck
+      shell: bash
+      run: npm run typecheck
 
     - name: Test
       shell: bash

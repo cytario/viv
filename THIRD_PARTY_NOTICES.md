@@ -5,7 +5,7 @@ direct dependencies.
 
 ## glsl-colormap
 
-Colormap shaders in `packages/extensions/src/generated-colormaps.js` are
+Colormap shaders in `src/extensions/generated-colormaps.js` are
 generated from [`glsl-colormap`](https://github.com/substack/glsl-colormap)
 and shipped inside the bundle.
 
@@ -39,8 +39,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 Two modules are adapted from MIT-licensed reference implementations, with the
 attribution kept inline in the source:
 
-- `packages/layers/src/xr-3d-layer/xr-3d-layer.js` — adapted from
+- `src/layers/xr-3d-layer/xr-3d-layer.js` — adapted from
   [Twinklebear/webgl-volume-raycaster](https://github.com/Twinklebear/webgl-volume-raycaster)
   by Will Usher.
-- `packages/loaders/src/tiff/lib/utils.ts` — `guessImageDataType` is inspired
+- `src/loaders/tiff/lib/utils.ts` — `guessImageDataType` is inspired
   by [geotiff.js](https://github.com/geotiffjs/geotiff.js).

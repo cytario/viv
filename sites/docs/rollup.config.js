@@ -7,18 +7,15 @@ import * as url from 'node:url';
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 
 export default {
-  // The docs are generated from source so documentation.js can read the JSDoc;
-  // the workspace package's import entry is the built dist/ bundle.
-  input: path.resolve(__dirname, '../../packages/main/src/index.ts'),
+  // The docs are generated from source so documentation.js can read the JSDoc.
+  input: path.resolve(__dirname, '../../src/index.ts'),
   output: {
     file: path.resolve(__dirname, './dist/index.js'),
     format: 'esm'
   },
+  external: id => !id.startsWith('.') && !path.isAbsolute(id),
   plugins: [
-    resolve({
-      extensions: ['.js', '.ts', '.jsx'],
-      resolveOnly: name => name.includes('@vivjs')
-    }),
+    resolve({ extensions: ['.js', '.ts', '.jsx'] }),
     sucrase({ transforms: ['typescript', 'jsx'] })
   ]
 };

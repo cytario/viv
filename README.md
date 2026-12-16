@@ -109,14 +109,13 @@ API documentation for this fork is built from `sites/docs`.
 
 ## 🏗️ Development
 
-This repo is a monorepo using [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces).
 The package manager used to install and link dependencies _must_ be `npm`.
 
-The published package is `@cytario/viv` (under `packages/main`); the other folders
-under `packages/` are internal workspaces whose sources are bundled into it.
+Sources live under `src/` (constants, extensions, layers, loaders, types, viewers,
+views), tests under `tests/`, and the API documentation site under `sites/docs/`.
 
 1. Run `npm install` in the `viv` root folder
-2. Run `npm run build` to build all workspaces
+2. Run `npm run build` to build the package
 3. Run `npm test` to run all tests
 4. Run `npm run lint` to check formatting and lint rules
 
@@ -126,10 +125,10 @@ under `packages/` are internal workspaces whose sources are bundled into it.
 npm run build
 ```
 
-To build viv's documentation (under `sites/docs`), run:
+To build viv's API documentation (under `sites/docs`), run:
 
 ```sh
-npm run build --workspace docs
+npm run docs:build
 ```
 
 ## 📄 Sending PRs and making releases

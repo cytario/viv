@@ -19,5 +19,5 @@
 .vscode
 *.tgz
 
-# auto-generated via `packages/extensions/prepare.mjs`
-packages/extensions/src/generated-colormaps.js
+# auto-generated via `scripts/prepare-colormaps.mjs`
+src/extensions/generated-colormaps.js

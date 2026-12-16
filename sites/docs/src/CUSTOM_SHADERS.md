@@ -2,7 +2,7 @@
 
 > **WARNING - Breaking Changes**: If you have custom extensions, see the [Migration Guide](#migration-guide) below for important changes to support dynamic channel counts and deck.gl v9 UBO.
 
-Viv's shaders in 2D can be modified via [deck.gl shader hooks](https://deck.gl/docs/developer-guide/custom-layers/writing-shaders#standard-shader-hooks). The `LensExtension`, `AdditiveColormapExtension`, and `ColorPaletteExtension` (default) in Viv [implement shader hooks](https://github.com/cytario/viv/tree/main/packages/extensions). In Viv you should extend `VivLayerExtension` from `@cytario/viv` (a thin wrapper around deck.gl's `LayerExtension`) and return shader modules that inject into one of the following hooks.
+Viv's shaders in 2D can be modified via [deck.gl shader hooks](https://deck.gl/docs/developer-guide/custom-layers/writing-shaders#standard-shader-hooks). The `LensExtension`, `AdditiveColormapExtension`, and `ColorPaletteExtension` (default) in Viv [implement shader hooks](https://github.com/cytario/viv/tree/main/src/extensions). In Viv you should extend `VivLayerExtension` from `@cytario/viv` (a thin wrapper around deck.gl's `LayerExtension`) and return shader modules that inject into one of the following hooks.
 
 #### Viv shader extensions (`VivLayerExtension`)
 
