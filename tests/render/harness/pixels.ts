@@ -1,3 +1,4 @@
+import { pendingFetches } from './pending';
 export type Region = {
   x: number;
   y: number;
@@ -83,44 +84,46 @@ export async function settle(): Promise<void> {
 }
 
 const POLL_INTERVAL = 50;
-const SETTLED_MS = 400;
+/** Consecutive quiet polls before a scene counts as settled. */
+const QUIET_TICKS = 4;
 
 type WaitOptions<T> = {
   /** Upper bound on how long to wait, in ms. */
   timeout: number;
-  /** Stop early as soon as this holds. Defaults to "nothing failed and the frame stopped changing". */
-  until?: (state: T) => boolean;
-  /** Poll the current state and report whether anything failed. */
+  /** Poll the current state. */
   poll: () => T;
-  failed: (state: T) => boolean;
+  /** How many failures the state has seen so far. */
+  failed: (state: T) => number;
   frame: (state: T) => Frame;
 };
 
 /**
- * Wait for a scene to finish drawing. An explicit `until` is authoritative so
- * a slow fetch is never cut short; otherwise the frame has to stay unchanged
- * for a while before we trust it.
+ * Wait until a scene stops changing. Fetches still in flight, new failures, and
+ * frames that changed all restart the quiet count, so data landing late and
+ * errors arriving after the first drawn frame still reach the assertion.
  */
 export async function waitForFrame<T>(options: WaitOptions<T>): Promise<T> {
-  const { timeout, until, poll, failed, frame } = options;
+  const { timeout, poll, failed, frame } = options;
   const deadline = performance.now() + timeout;
   let state = poll();
   let previous = frame(state).stats();
-  let lastChange = performance.now();
+  let previousFaults = failed(state);
+  let quietTicks = 0;
 
   while (true) {
     await settle();
     state = poll();
     const current = frame(state).stats();
-    if (!sameStats(previous, current)) {
-      lastChange = performance.now();
-    }
+    const faults = failed(state);
+    const busy =
+      pendingFetches() > 0 ||
+      !sameStats(previous, current) ||
+      faults !== previousFaults;
+    quietTicks = busy ? 0 : quietTicks + 1;
     previous = current;
+    previousFaults = faults;
 
-    const settled = until
-      ? until(state)
-      : performance.now() - lastChange >= SETTLED_MS;
-    if (settled || failed(state) || performance.now() >= deadline) {
+    if (quietTicks >= QUIET_TICKS || performance.now() >= deadline) {
       return state;
     }
     await new Promise(resolve => setTimeout(resolve, POLL_INTERVAL));

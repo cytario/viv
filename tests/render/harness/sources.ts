@@ -6,6 +6,7 @@ import type {
   RasterSelection,
   TileSelection
 } from '../../../src/index';
+import { trackWork } from './pending';
 
 type Labels3 = ['t', 'c', 'z'];
 type Source = PixelSource<Labels3>;
@@ -78,7 +79,7 @@ export function rasterSource(options: RasterSourceOptions): Source {
 
   const labels: Labels<Labels3> = ['t', 'c', 'z', 'y', 'x'];
 
-  return {
+  return trackWork({
     shape: [1, planes, 1, height, width],
     labels,
     dtype,
@@ -105,7 +106,7 @@ export function rasterSource(options: RasterSourceOptions): Source {
       }
       return { data, width: tileWidth, height: tileHeight };
     }
-  };
+  });
 }
 
 type PyramidSourceOptions = Omit<RasterSourceOptions, 'width' | 'height'> & {
@@ -158,7 +159,7 @@ export function volumeSource(options: VolumeSourceOptions): Source {
   const planeFor = (selection?: PixelSourceSelection<Labels3>) =>
     planes[(selection?.z ?? 0) % planes.length];
 
-  return {
+  return trackWork({
     shape: [1, 1, depth, height, width],
     labels,
     dtype,
@@ -175,5 +176,5 @@ export function volumeSource(options: VolumeSourceOptions): Source {
       width,
       height
     })
-  };
+  });
 }

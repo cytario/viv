@@ -15,9 +15,6 @@ import { expectNoFaults, renderScene } from './harness/scene';
 
 type Source = PixelSource<['t', 'c', 'z']>;
 
-const drawn = (scene: Parameters<typeof expectNoFaults>[0]) =>
-  scene.frame.stats().coverage > 0 || scene.faults.length > 0;
-
 function absolute(url: string): string {
   return new URL(url, window.location.href).href;
 }
@@ -74,8 +71,7 @@ describe('OME-TIFF fixture', () => {
         )
       ],
       target: [439 / 2, 167 / 2, 0],
-      zoom: 0,
-      until: drawn
+      zoom: 0
     });
     expectNoFaults(scene);
     expect(scene.frame.stats().coverage).toBeGreaterThan(0);
@@ -98,8 +94,7 @@ describe('OME-TIFF fixture', () => {
         )
       ],
       target: [439 / 2, 167 / 2, 0],
-      zoom: 0,
-      until: drawn
+      zoom: 0
     });
     expectNoFaults(scene);
     const [red, green, blue] = scene.frame.stats().mean;
@@ -121,8 +116,7 @@ describe('OME-Zarr fixtures', () => {
         )
       ],
       target: [6, 6, 0],
-      zoom: 4,
-      until: drawn
+      zoom: 4
     });
     expectNoFaults(scene);
     expect(scene.frame.stats().coverage).toBeGreaterThan(0);
@@ -143,8 +137,7 @@ describe('OME-Zarr fixtures', () => {
         } as never)
       ],
       target: [6, 6, 0],
-      zoom: 4,
-      until: drawn
+      zoom: 4
     });
     expectNoFaults(scene);
     expect(scene.frame.stats().coverage).toBeGreaterThan(0);

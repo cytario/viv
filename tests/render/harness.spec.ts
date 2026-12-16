@@ -60,8 +60,7 @@ describe('render harness', () => {
         } as never)
       ],
       target: [4, 4, 0],
-      zoom: 3,
-      until: candidate => candidate.faults.length > 0
+      zoom: 3
     });
     expect(scene.faults.join(' ')).toContain('raster fetch failed');
   });

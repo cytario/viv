@@ -19,8 +19,6 @@ export type SceneOptions = {
   orbit?: boolean;
   /** Upper bound on how long to wait for the scene to settle, in ms. */
   timeout?: number;
-  /** Stop waiting as soon as this holds. Defaults to "the frame stopped changing". */
-  until?: (scene: Scene) => boolean;
 };
 
 const SIZE = 256;
@@ -45,8 +43,7 @@ export async function renderScene(options: SceneOptions): Promise<Scene> {
     target = [SIZE / 2, SIZE / 2, 0],
     zoom = 0,
     orbit = false,
-    timeout = 5000,
-    until
+    timeout = 5000
   } = options;
 
   const canvas = document.createElement('canvas');
@@ -88,9 +85,8 @@ export async function renderScene(options: SceneOptions): Promise<Scene> {
   });
   const scene = await waitForFrame({
     timeout,
-    until,
     poll,
-    failed: state => state.faults.length > 0,
+    failed: state => state.faults.length,
     frame: state => state.frame
   });
 

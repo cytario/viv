@@ -16,8 +16,6 @@ export type MountOptions = {
   /** Size of the viewer and of the container it renders into. */
   size?: number;
   timeout?: number;
-  /** Stop waiting as soon as this holds. Defaults to "the frame stopped changing". */
-  until?: (viewer: Viewer) => boolean;
 };
 
 const activeViewers: {
@@ -43,7 +41,7 @@ export async function mountViewer(
   props: Record<string, unknown>,
   options: MountOptions = {}
 ): Promise<Viewer> {
-  const { size = 256, timeout = 5000, until } = options;
+  const { size = 256, timeout = 5000 } = options;
 
   const container = document.createElement('div');
   container.style.width = `${size}px`;
@@ -87,7 +85,6 @@ export async function mountViewer(
 
   await waitForFrame({
     timeout,
-    until,
     poll: () => {
       if (!viewer.canvas) {
         const canvas = container.querySelector('canvas');
@@ -99,7 +96,7 @@ export async function mountViewer(
       viewer.frame = readFrame(viewer.canvas);
       return viewer;
     },
-    failed: state => state.faults.length > 0,
+    failed: state => state.faults.length,
     frame: state => state.frame
   });
 

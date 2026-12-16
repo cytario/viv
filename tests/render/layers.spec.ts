@@ -17,9 +17,6 @@ import { pyramidSource, rasterSource, volumeSource } from './harness/sources';
 type Source = PixelSource<['t', 'c', 'z']>;
 
 const selection = { c: 0, z: 0, t: 0 };
-/** Stop waiting as soon as something was drawn, or failed. */
-const drawn = (scene: Parameters<typeof expectNoFaults>[0]) =>
-  scene.frame.stats().coverage > 0 || scene.faults.length > 0;
 
 function imageLayer(source: Source, props: Record<string, unknown> = {}) {
   return new ImageLayer({
@@ -50,8 +47,7 @@ describe('pixel formats', () => {
           )
         ],
         target: [4, 4, 0],
-        zoom: 3,
-        until: drawn
+        zoom: 3
       });
       expectNoFaults(scene);
       expect(scene.frame.stats().coverage).toBeGreaterThan(0);
@@ -74,8 +70,7 @@ describe('pixel formats', () => {
     const scene = await renderScene({
       layers: [imageLayer(interleaved)],
       target: [4, 4, 0],
-      zoom: 3,
-      until: drawn
+      zoom: 3
     });
     expectNoFaults(scene);
     expect(scene.frame.stats().coverage).toBeGreaterThan(0);
@@ -95,8 +90,7 @@ describe('channel composition', () => {
         )
       ],
       target: [4, 4, 0],
-      zoom: 3,
-      until: drawn
+      zoom: 3
     });
     expectNoFaults(scene);
     const [red, green, blue] = scene.frame.stats().mean;
@@ -138,8 +132,7 @@ describe('channel composition', () => {
         )
       ],
       target: [4, 4, 0],
-      zoom: 3,
-      until: drawn
+      zoom: 3
     });
     expectNoFaults(scene);
     const [red, green] = scene.frame.stats().mean;
@@ -162,8 +155,7 @@ describe('extensions', () => {
         imageLayer(ramp(), { extensions: [new ColorPaletteExtension()] })
       ],
       target: [4, 4, 0],
-      zoom: 3,
-      until: drawn
+      zoom: 3
     });
     expectNoFaults(scene);
     expect(scene.frame.stats().coverage).toBeGreaterThan(0);
@@ -179,8 +171,7 @@ describe('extensions', () => {
         })
       ],
       target: [4, 4, 0],
-      zoom: 3,
-      until: drawn
+      zoom: 3
     });
     expectNoFaults(scene);
     expect(scene.frame.stats().coverage).toBeGreaterThan(0);
@@ -196,8 +187,7 @@ describe('extensions', () => {
           })
         ],
         target: [4, 4, 0],
-        zoom: 3,
-        until: drawn
+        zoom: 3
       });
       expectNoFaults(scene);
       expect(scene.frame.stats().coverage).toBeGreaterThan(0);
@@ -231,8 +221,7 @@ describe('multiscale pyramid', () => {
     const scene = await renderScene({
       layers: [pyramidLayer(loader)],
       target: [32, 32, 0],
-      zoom: 1,
-      until: drawn
+      zoom: 1
     });
     expectNoFaults(scene);
     expect(scene.frame.stats().coverage).toBeGreaterThan(0);
@@ -254,13 +243,13 @@ describe('multiscale pyramid', () => {
         throw new Error('tile fetch failed');
       };
     }
-    await renderScene({
+    const scene = await renderScene({
       layers: [pyramidLayer(loader)],
       target: [32, 32, 0],
-      zoom: 1,
-      until: scene => failures.length > 0 || scene.faults.length > 0
+      zoom: 1
     });
     expect(failures.map(error => error.message)).toContain('tile fetch failed');
+    expectNoFaults(scene);
   });
 });
 
@@ -287,8 +276,7 @@ describe('volume', () => {
         } as never)
       ],
       target: [8, 8, 2],
-      zoom: 2,
-      until: drawn
+      zoom: 2
     });
     expectNoFaults(scene);
     expect(scene.frame.stats().coverage).toBeGreaterThan(0);
