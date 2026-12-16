@@ -32,6 +32,7 @@
     "access": "public"
   },
   "scripts": {
+    "prepare": "husky || true",
     "build": "unbuild",
     "prepare:colormaps": "node scripts/prepare-colormaps.mjs",
     "pretest": "npm run prepare:colormaps",
@@ -75,6 +76,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@deck.gl/core": "~9.4.0",
     "@deck.gl/extensions": "~9.4.0",
     "@deck.gl/geo-layers": "~9.4.0",
@@ -105,6 +108,7 @@
     "conventional-changelog-conventionalcommits": "^10.4.1",
     "documentation": "^14.0.3",
     "glsl-colormap": "^1.0.1",
+    "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "playwright": "^1.66.0",
     "puppeteer": "^26.2.0",
