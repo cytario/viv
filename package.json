@@ -32,8 +32,11 @@
     "access": "public"
   },
   "scripts": {
-    "build": "npm run prepare:colormaps && unbuild",
+    "build": "unbuild",
     "prepare:colormaps": "node scripts/prepare-colormaps.mjs",
+    "pretest": "npm run prepare:colormaps",
+    "prebuild": "npm run prepare:colormaps",
+    "predocs:bundle": "npm run prepare:colormaps",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "biome ci .",
