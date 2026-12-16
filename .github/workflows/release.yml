@@ -35,9 +35,12 @@ jobs:
       # Publishing authenticates with npm trusted publishing (OIDC): npm 11.19
       # requests a short-lived token from the registry inside `npm publish`,
       # and @semantic-release/npm 13 skips its NPM_TOKEN check when that
-      # exchange succeeds. No NPM_TOKEN secret is stored. The trusted
-      # publisher is configured on the package's npm settings page — its
-      # repository and workflow filename must match this file.
+      # exchange succeeds. No NPM_TOKEN secret is stored.
+      #
+      # The trusted publisher lives on the package's npm settings page:
+      # repository cytario/viv, workflow release.yml, and it must allow direct
+      # `npm publish` — npm grants only stage publish by default, and
+      # semantic-release runs `npm publish`, not `npm stage publish`.
       - name: Release
         run: npx semantic-release
         env:
