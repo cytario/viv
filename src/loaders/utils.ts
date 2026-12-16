@@ -3,6 +3,14 @@ import type { Labels, PixelSource } from '../types/index';
 import type { OmeXml } from './omexml';
 import type { TypedArray } from './zarr/lib/utils';
 
+// quickselect only annotates plain arrays, but it indexes whatever it is given.
+const select = quickselect as unknown as (
+  arr: ArrayLike<number>,
+  k: number,
+  left?: number,
+  right?: number
+) => void;
+
 export const DTYPE_LOOKUP = {
   uint8: 'Uint8',
   uint16: 'Uint16',
@@ -57,11 +65,11 @@ export function getChannelStats(arr: TypedArray) {
   const firstQuartileLocation = Math.floor(arr.length / 4);
   const thirdQuartileLocation = 3 * Math.floor(arr.length / 4);
 
-  quickselect(arr, mid);
+  select(arr, mid);
   const median = arr[mid];
-  quickselect(arr, firstQuartileLocation, 0, mid);
+  select(arr, firstQuartileLocation, 0, mid);
   const q1 = arr[firstQuartileLocation];
-  quickselect(arr, thirdQuartileLocation, mid, arr.length - 1);
+  select(arr, thirdQuartileLocation, mid, arr.length - 1);
   const q3 = arr[thirdQuartileLocation];
 
   // Used for "auto" settings.  This is the best parameter I've found experimentally.
@@ -73,8 +81,8 @@ export function getChannelStats(arr: TypedArray) {
     cutoffArr.length * (1 - cutoffPercentile)
   );
   const bottomCutoffLocation = Math.floor(cutoffArr.length * cutoffPercentile);
-  quickselect(cutoffArr, topCutoffLocation);
-  quickselect(cutoffArr, bottomCutoffLocation, 0, topCutoffLocation);
+  select(cutoffArr, topCutoffLocation);
+  select(cutoffArr, bottomCutoffLocation, 0, topCutoffLocation);
   const contrastLimits = [
     cutoffArr[bottomCutoffLocation] || 0,
     cutoffArr[topCutoffLocation] || 0
