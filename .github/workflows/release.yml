@@ -29,13 +29,13 @@ jobs:
       - name: Configure npm registry
         uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 26
           registry-url: "https://registry.npmjs.org"
 
-      # Publishing authenticates with npm trusted publishing (OIDC): npm 11.19
-      # requests a short-lived token from the registry inside `npm publish`,
-      # and @semantic-release/npm 13 skips its NPM_TOKEN check when that
-      # exchange succeeds. No NPM_TOKEN secret is stored.
+      # Publishing authenticates with npm trusted publishing (OIDC): npm asks
+      # the registry for a short-lived token inside `npm publish`, and
+      # @semantic-release/npm 14 skips its NPM_TOKEN check when that exchange
+      # succeeds. No NPM_TOKEN secret is stored.
       #
       # The trusted publisher lives on the package's npm settings page:
       # repository cytario/viv, workflow release.yml, and it must allow direct
