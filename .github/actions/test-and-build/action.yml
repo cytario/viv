@@ -1,0 +1,33 @@
+name: Test and build
+description: Install deps, lint, typecheck, test, and build the @cytario/viv package
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        cache: npm
+
+    - name: Install dependencies
+      shell: bash
+      env:
+        # Tests do not drive a browser; skip the Chrome download.
+        PUPPETEER_SKIP_DOWNLOAD: '1'
+      run: npm ci
+
+    - name: Lint
+      shell: bash
+      run: npm run lint
+
+    - name: Typecheck
+      shell: bash
+      run: npm run typecheck
+
+    - name: Test
+      shell: bash
+      run: npm test
+
+    - name: Build
+      shell: bash
+      run: npm run build

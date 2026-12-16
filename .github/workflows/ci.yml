@@ -1,43 +1,16 @@
 name: CI
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
+    branches: [main]
 
-concurrency:
-  group: test-${{ github.head_ref }}
-  cancel-in-progress: true
+permissions:
+  contents: read
 
 jobs:
-  Build:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 11.7.0
-      - run: |
-          pnpm install
-          pnpm --filter=avivator build
-
-  Lint:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: biomejs/setup-biome@v2
-      - run: biome ci .
+      - uses: actions/checkout@v6
 
-  Test:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 11.7.0
-          run_install: true
-      - run: pnpm test
+      - uses: ./.github/actions/test-and-build

@@ -7,16 +7,15 @@ import * as url from 'node:url';
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 
 export default {
-  input: path.resolve(__dirname, './node_modules/@hms-dbmi/viv/src/index.js'),
+  // The docs are generated from source so documentation.js can read the JSDoc.
+  input: path.resolve(__dirname, '../../src/index.ts'),
   output: {
     file: path.resolve(__dirname, './dist/index.js'),
     format: 'esm'
   },
+  external: id => !id.startsWith('.') && !path.isAbsolute(id),
   plugins: [
-    resolve({
-      extensions: ['.js', '.ts', '.jsx'],
-      resolveOnly: name => name.includes('@vivjs')
-    }),
+    resolve({ extensions: ['.js', '.ts', '.jsx'] }),
     sucrase({ transforms: ['typescript', 'jsx'] })
   ]
 };

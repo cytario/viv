@@ -7,7 +7,7 @@
 // Usage:
 // node scripts/directory-to-memory-store.mjs ./path/to/something.zarr ./path/to/output.json
 
-// To read this store, see code in packages/utils/zarr-utils/base64-store.ts
+// To read this store, see code in tests/loaders/base64-store.ts
 
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';

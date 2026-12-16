@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "Viv"
+note: "cytario fork of Viv. The software and the cited paper originate from the Gehlenborg Lab at Harvard Medical School; this repository carries maintenance and dependency updates on top."
 authors:
   - given-names: "Trevor"
     family-names: "Manz"
@@ -10,7 +11,7 @@ authors:
     family-names: "Gold"
     orcid: "https://orcid.org/0000-0002-5823-1026"
     affiliation: "Harvard Medical School"
-url: "https://github.com/hms-dbmi/viv"
+url: "https://github.com/cytario/viv"
 preferred-citation:
   type: article
   title: "Viv: multiscale visualization of high-resolution multiplexed bioimaging data on the web"
