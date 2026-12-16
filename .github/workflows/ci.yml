@@ -14,3 +14,17 @@ jobs:
       - uses: actions/checkout@v6
 
       - uses: ./.github/actions/test-and-build
+
+  commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+
+      - name: Check release commit types
+        run: node scripts/check-release-commits.mjs "origin/${{ github.base_ref }}"
