@@ -114,6 +114,17 @@ views), tests under `tests/`, and the API documentation site under `sites/docs/`
 3. Run `npm test` to run all tests
 4. Run `npm run lint` to check formatting and lint rules
 
+`npm test` runs two suites: `unit` (Vitest with jsdom) and `render` (Vitest in
+headless Chromium, drawing on a real WebGL2 context). Run one at a time with
+`npm run test:unit` or `npm run test:render`. The render suite needs Playwright's
+Chromium once: `npx playwright install chromium`.
+
+The render suite is the compatibility gate for rendering-stack upgrades (deck.gl,
+luma.gl, their shared shader toolchain): it draws every layer type, pixel format,
+extension and viewer and fails on any GL error, shader compile failure or tile
+fetch rejection, not on pixel-identical output. Add a case when you touch
+rendering code rather than matching existing pixels.
+
 ## 🛠️ Build
 
 ```sh

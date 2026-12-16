@@ -12,9 +12,19 @@ runs:
     - name: Install dependencies
       shell: bash
       env:
-        # Tests do not drive a browser; skip the Chrome download.
+        # Only Playwright drives a browser; skip Puppeteer's Chrome download.
         PUPPETEER_SKIP_DOWNLOAD: '1'
       run: npm ci
+
+    - name: Cache Playwright browsers
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+
+    - name: Install Playwright Chromium
+      shell: bash
+      run: npx playwright install --with-deps chromium
 
     - name: Lint
       shell: bash
