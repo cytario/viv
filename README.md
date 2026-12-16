@@ -14,16 +14,13 @@ This repository is a fork of [Viv](https://github.com/hms-dbmi/viv) by the
 [Gehlenborg Lab](https://gehlenborglab.org/) at Harvard Medical School, maintained
 by [Cytario](https://cytario.com).
 
-Viv is used in production by many groups, and upstream maintenance is best-effort.
-Upstream releases have fallen behind the [deck.gl](https://deck.gl) and
-[luma.gl](https://luma.gl) versions Viv's renderers are built on, which is a
-recurring source of friction for downstream applications.
+Viv's renderers are built on [deck.gl](https://deck.gl) and [luma.gl](https://luma.gl),
+and downstream applications need to follow those releases. This fork publishes
+Viv's packages built against the current deck.gl and luma.gl versions, so they can
+be used across that release cadence:
 
-This fork aims to keep a maintained Viv available to everyone:
-
-- Track current deck.gl and luma.gl releases, and release compatibility fixes
-  rather than waiting on upstream.
-- Publish on every merge to `main`.
+- Track current deck.gl and luma.gl releases and publish the matching builds.
+- Release on every merge to `main`.
 - Keep Viv's public API, so the package is a drop-in for `@hms-dbmi/viv`.
 
 The fork is published as [`@cytario/viv`](https://www.npmjs.com/package/@cytario/viv)
