@@ -35,7 +35,9 @@ afterEach(() => {
  * Render layers on a real WebGL2 device and wait until the frame settles.
  *
  * Every failure channel the rendering stack has counts: deck.gl's `onError`,
- * luma.gl's device error callback, and the page's error and rejection queues.
+ * luma.gl's device error callback, console warnings from the stack (a shader
+ * reading an attribute the buffer layout does not carry logs one), and the
+ * page's error and rejection queues.
  */
 export async function renderScene(options: SceneOptions): Promise<Scene> {
   const {
@@ -56,8 +58,12 @@ export async function renderScene(options: SceneOptions): Promise<Scene> {
     faults.push(`window: ${event.message}`);
   const onWindowRejection = (event: PromiseRejectionEvent) =>
     faults.push(`rejection: ${String(event.reason?.message ?? event.reason)}`);
+  const onConsoleWarn = (...args: unknown[]) =>
+    faults.push(`console: ${args.map(String).join(' ')}`);
+  const previousWarn = console.warn;
   window.addEventListener('error', onWindowError);
   window.addEventListener('unhandledrejection', onWindowRejection);
+  console.warn = onConsoleWarn;
 
   const deck = new Deck({
     canvas,
@@ -92,6 +98,7 @@ export async function renderScene(options: SceneOptions): Promise<Scene> {
 
   window.removeEventListener('error', onWindowError);
   window.removeEventListener('unhandledrejection', onWindowRejection);
+  console.warn = previousWarn;
   activeScenes.push(scene);
   return scene;
 }
