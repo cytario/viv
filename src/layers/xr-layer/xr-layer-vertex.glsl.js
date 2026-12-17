@@ -5,13 +5,12 @@ export default `\
 in vec2 texCoords;
 in vec3 positions;
 in vec3 positions64Low;
-in vec3 instancePickingColors;
 out vec2 vTexCoord;
 
 void main(void) {
   geometry.worldPosition = positions;
   geometry.uv = texCoords;
-  geometry.pickingColor = instancePickingColors;
+  geometry.pickingColor = picking_getPickingColorFromInstanceID();
   gl_Position = project_position_to_clipspace(positions, positions64Low, vec3(0.), geometry.position);
   DECKGL_FILTER_GL_POSITION(gl_Position, geometry);
   vTexCoord = texCoords;
