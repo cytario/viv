@@ -1,7 +1,6 @@
-import type { GeoTIFF } from 'geotiff';
+import type { GeoTIFF, Pool } from 'geotiff';
 import { type OmeXml, fromString } from '../omexml';
 import { assert } from '../utils';
-import type Pool from './lib/Pool';
 import { createOmeImageIndexerFromResolver } from './lib/indexers';
 import {
   type OmeTiffDims,
@@ -109,6 +108,7 @@ async function getPixelSourceOptionsForImage(
   });
   const { tiff, ifdIndex } = await resolveOmeSelection({ c: 0, t: 0, z: 0 });
   const baseImage = await tiff.getImage(ifdIndex);
+  const subIfds = await baseImage.fileDirectory.loadValue('SubIFDs');
   const pyramidIndexer = createOmeImageIndexerFromResolver(
     resolveOmeSelection,
     {
@@ -121,16 +121,15 @@ async function getPixelSourceOptionsForImage(
   );
   return {
     pyramidIndexer,
-    levels: baseImage.fileDirectory.SubIFDs
-      ? baseImage.fileDirectory.SubIFDs.length + 1
-      : 1,
+    levels: subIfds ? subIfds.length + 1 : 1,
     tileSize: getTiffTileSize(baseImage),
     axes: extractAxesFromPixels(metadata['Pixels']),
     dtype: parsePixelDataType(metadata['Pixels']['Type']),
     meta: {
       physicalSizes: extractPhysicalSizesfromPixels(metadata['Pixels']),
-      photometricInterpretation:
-        baseImage.fileDirectory.PhotometricInterpretation
+      photometricInterpretation: baseImage.fileDirectory.getValue(
+        'PhotometricInterpretation'
+      )
     }
   };
 }

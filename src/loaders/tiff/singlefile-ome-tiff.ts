@@ -1,8 +1,9 @@
 import { fromString } from '../omexml';
+import { assert } from '../utils';
 
 import type GeoTIFF from 'geotiff';
+import type { Pool } from 'geotiff';
 import type { DimensionOrder, OmeXml } from '../omexml';
-import type Pool from './lib/Pool';
 import { createOmeImageIndexerFromResolver } from './lib/indexers';
 import {
   type OmeTiffDims,
@@ -16,7 +17,10 @@ import {
 } from './lib/utils';
 import TiffPixelSource from './pixel-source';
 
-function resolveMetadata(omexml: OmeXml, SubIFDs: number[] | undefined) {
+function resolveMetadata(
+  omexml: OmeXml,
+  SubIFDs: ArrayLike<number> | undefined
+) {
   if (SubIFDs) {
     // Image is >= Bioformats 6.0 and resolutions are stored using SubIFDs.
     return { levels: SubIFDs.length + 1, rootMeta: omexml };
@@ -108,9 +112,12 @@ export async function loadSingleFileOmeTiff(
     source: prebuiltSource
   });
   const firstImage = await tiff.getImage();
+  const imageDescription =
+    await firstImage.fileDirectory.loadValue('ImageDescription');
+  assert(imageDescription !== undefined, 'No ImageDescription in OME-TIFF');
   const { rootMeta, levels } = resolveMetadata(
-    fromString(firstImage.fileDirectory.ImageDescription),
-    firstImage.fileDirectory.SubIFDs
+    fromString(imageDescription),
+    await firstImage.fileDirectory.loadValue('SubIFDs')
   );
 
   const images: OmeTiffImage[] = [];
@@ -134,8 +141,9 @@ export async function loadSingleFileOmeTiff(
     );
     const meta = {
       physicalSizes: extractPhysicalSizesfromPixels(metadata['Pixels']),
-      photometricInterpretation:
-        firstImage.fileDirectory.PhotometricInterpretation
+      photometricInterpretation: firstImage.fileDirectory.getValue(
+        'PhotometricInterpretation'
+      )
     };
     const data = Array.from(
       { length: levels },

@@ -1,5 +1,10 @@
 import { fromBlob, fromFile, fromUrl } from 'geotiff';
-import type { GeoTIFF, GeoTIFFImage } from 'geotiff';
+import type {
+  BlockedSourceOptions,
+  GeoTIFF,
+  GeoTIFFImage,
+  RemoteSourceOptions
+} from 'geotiff';
 import type { DimensionOrder, OmeXml, PhysicalUnit } from '../../omexml';
 import { assert, DTYPE_LOOKUP, getLabels, prevPowerOf2 } from '../../utils';
 import type { MultiTiffImage } from '../multi-tiff';
@@ -115,8 +120,8 @@ export function getTiffTileSize(image: GeoTIFFImage) {
 function guessImageDataType(image: GeoTIFFImage) {
   // Assuming these are flat TIFFs, just grab the info for the first image/sample.
   const sampleIndex = 0;
-  const format = image.fileDirectory?.SampleFormat?.[sampleIndex] ?? 1;
-  const bitsPerSample = image.fileDirectory.BitsPerSample[sampleIndex];
+  const format = image.getSampleFormat(sampleIndex) ?? 1;
+  const bitsPerSample = image.getBitsPerSample(sampleIndex);
   switch (format) {
     case 1: // unsigned integer data
       if (bitsPerSample <= 8) {
@@ -311,6 +316,13 @@ export function parseFilename(path: string) {
   return parsedFilename;
 }
 
+function toHeaderRecord(headers?: Headers | Record<string, string>) {
+  if (!headers) return undefined;
+  return headers instanceof Headers
+    ? Object.fromEntries(headers.entries())
+    : headers;
+}
+
 /**
  * Creates a GeoTIFF object from a URL, File, or Blob.
  *
@@ -329,10 +341,16 @@ function createGeoTiffObject(
   if (url.protocol === 'file:') {
     return fromFile(url.pathname);
   }
-  // https://github.com/ilan-gold/geotiff.js/tree/viv#abortcontroller-support
   // https://www.npmjs.com/package/lru-cache#options
-  // Cache size needs to be infinite due to consistency issues.
-  return fromUrl(url.href, { headers, cacheSize: Number.POSITIVE_INFINITY });
+  // Cache size needs to be infinite due to consistency issues. A blocked
+  // source is only created when a block size is given, so it is spelled out
+  // to keep the cache; the public option type of `fromUrl` omits the source's.
+  const options: RemoteSourceOptions & BlockedSourceOptions = {
+    headers: toHeaderRecord(headers),
+    blockSize: 65536,
+    cacheSize: Number.POSITIVE_INFINITY
+  };
+  return fromUrl(url.href, options);
 }
 
 /**
@@ -355,6 +373,11 @@ export async function createGeoTiff(
     source?: GeoTIFF;
   } = {}
 ): Promise<GeoTIFF> {
+  if (options.source && !(options.source as { parser?: unknown }).parser) {
+    throw new Error(
+      'The `source` option must be a GeoTIFF created by geotiff 3 or later.'
+    );
+  }
   const tiff = options.source ?? (await createGeoTiffObject(source, options));
   /*
    * Performance enhancement. If offsets are provided, we

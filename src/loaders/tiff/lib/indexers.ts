@@ -1,8 +1,6 @@
-import { type GeoTIFF, GeoTIFFImage } from 'geotiff';
+import { type GeoTIFF, GeoTIFFImage, type ImageFileDirectory } from 'geotiff';
 import type { MultiTiffImage } from '../multi-tiff';
 import type { OmeTiffSelection } from './utils';
-
-type ImageFileDirectory = Awaited<ReturnType<GeoTIFF['parseFileDirectoryAt']>>;
 
 export type OmeTiffIndexer = (
   sel: OmeTiffSelection,
@@ -47,9 +45,10 @@ export function createOmeImageIndexerFromResolver(
       return baseImage;
     }
 
+    const subIfds = await baseImage.fileDirectory.loadValue('SubIFDs');
     let index: number;
-    if (baseImage.fileDirectory.SubIFDs) {
-      index = baseImage.fileDirectory.SubIFDs[pyramidLevel - 1];
+    if (subIfds) {
+      index = subIfds[pyramidLevel - 1];
     } else {
       // Legacy Bioformats OME-TIFFs don't have SubIFDs, and instead
       // store each resolution level in a separate IFD at the end
@@ -60,19 +59,12 @@ export function createOmeImageIndexerFromResolver(
     }
 
     if (!ifdCache[index]) {
-      ifdCache[index] = await tiff.parseFileDirectoryAt(index);
+      ifdCache[index] = await tiff.parser.parseFileDirectoryAt(index);
     }
     const ifd = ifdCache[index];
 
     // Create a new image object manually from IFD
-    return new GeoTIFFImage(
-      ifd.fileDirectory,
-      ifd.geoKeyDirectory,
-      baseImage.dataView,
-      tiff.littleEndian,
-      tiff.cache,
-      tiff.source
-    );
+    return new GeoTIFFImage(ifd, tiff.littleEndian, tiff.cache, tiff.source);
   };
 }
 
