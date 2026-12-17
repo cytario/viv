@@ -65,6 +65,32 @@ describe('render harness', () => {
     expect(scene.faults.join(' ')).toContain('raster fetch failed');
   });
 
+  test('fails a scene that logs a stack warning', async () => {
+    const source = rasterSource({ width: 8, height: 8, value: () => 200 });
+    source.getRaster = async () => {
+      console.warn('shader attribute not in the buffer layout');
+      return { data: new Uint8Array(8 * 8), width: 8, height: 8 };
+    };
+    const scene = await renderScene({
+      layers: [
+        new ImageLayer({
+          id: 'image',
+          loader: source,
+          contrastLimits: [[0, 255]],
+          channelsVisible: [true],
+          colors: [[255, 0, 0]],
+          selections: [{ c: 0, z: 0, t: 0 }],
+          pickable: false
+        } as never)
+      ],
+      target: [4, 4, 0],
+      zoom: 3
+    });
+    expect(scene.faults).toContain(
+      'console: shader attribute not in the buffer layout'
+    );
+  });
+
   test('passes a scene that draws cleanly', async () => {
     const scene = await renderScene({
       layers: [layer()],

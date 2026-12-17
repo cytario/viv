@@ -270,8 +270,10 @@ dev-only `chore(deps)` passes.
   fetch does not blank the canvas; tile failures surface via `onTileError`.
 - **Volume path.** `VolumeLayer` stacks planes into one contiguous buffer and
   ray-casts with `XR3DLayer`; 3D extensions pick additive blend or MIP.
-- **Picking.** The bitmap path supports `pickObject`/`pickObjectAsync`; the
-  shader (`XRLayer`) path currently does not return pick results.
+- **Picking.** Every render path picks: deck.gl's picking pass returns the
+  layer under the cursor. Picking colours come from deck's built-in shader
+  instance id (`picking_getPickingColorFromInstanceID()`), not from an
+  attribute — deck.gl 9.4 no longer generates `instancePickingColors`.
 
 ---
 
