@@ -1,6 +1,5 @@
-import type { GeoTIFFImage } from 'geotiff';
+import type { GeoTIFFImage, Pool } from 'geotiff';
 
-import type Pool from './lib/Pool';
 import { getMultiTiffIndexer } from './lib/indexers';
 import {
   type OmeTiffSelection,
@@ -52,8 +51,9 @@ export async function load(
   assertSameResolution(images);
 
   const firstImage = images[0].tiff;
-  const { PhotometricInterpretation: photometricInterpretation } =
-    firstImage.fileDirectory;
+  const photometricInterpretation = firstImage.fileDirectory.getValue(
+    'PhotometricInterpretation'
+  );
   // Not sure if we need this or if the order matters for this use case.
   const dimensionOrder = 'XYZCT';
   const tileSize = getTiffTileSize(firstImage);

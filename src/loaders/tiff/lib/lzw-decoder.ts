@@ -1,23 +1,17 @@
 import { BaseDecoder } from 'geotiff';
 import { decompress } from 'lzw-tiff-decoder';
 
-interface FileDirectory {
-  TileWidth?: number;
-  TileLength?: number;
-  ImageWidth: number;
-  ImageLength: number;
-  BitsPerSample: number[];
-}
+type DecoderParameters = ConstructorParameters<typeof BaseDecoder>[0];
 
 export default class LZWDecoder extends BaseDecoder {
   maxUncompressedSize: number;
 
-  constructor(fileDirectory: FileDirectory) {
-    super();
-    const width = fileDirectory.TileWidth || fileDirectory.ImageWidth;
-    const height = fileDirectory.TileLength || fileDirectory.ImageLength;
-    const nbytes = fileDirectory.BitsPerSample[0] / 8;
-    this.maxUncompressedSize = width * height * nbytes;
+  constructor(parameters: DecoderParameters) {
+    super(parameters);
+    const { bitsPerSample, tileHeight, tileWidth } = parameters;
+    const bits =
+      typeof bitsPerSample === 'number' ? bitsPerSample : bitsPerSample[0];
+    this.maxUncompressedSize = tileWidth * tileHeight * (bits / 8);
   }
 
   async decodeBlock(buffer: ArrayBuffer) {

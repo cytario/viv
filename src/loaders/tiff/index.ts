@@ -15,7 +15,7 @@ import { loadMultifileOmeTiff } from './multifile-ome-tiff';
 import type TiffPixelSource from './pixel-source';
 import { loadSingleFileOmeTiff } from './singlefile-ome-tiff';
 
-addDecoder(5, () => LZWDecoder);
+addDecoder(5, () => Promise.resolve(LZWDecoder));
 
 interface TiffOptions {
   headers?: Headers | Record<string, string>;
@@ -178,9 +178,9 @@ export async function loadMultiTiff(
           const curSelection = imageSelections[i];
           if (curSelection) {
             const tiff = await curImage.getImage(i);
-            if (tiff.fileDirectory.SamplesPerPixel > 1) {
+            if ((tiff.fileDirectory.getValue('SamplesPerPixel') ?? 1) > 1) {
               throw new Error(
-                `Multiple samples per pixel in tiff not supported as part of a multi-tiff, found ${tiff.fileDirectory.SamplesPerPixel} samples per pixel`
+                `Multiple samples per pixel in tiff not supported as part of a multi-tiff, found ${tiff.fileDirectory.getValue('SamplesPerPixel')} samples per pixel`
               );
             }
             tiffImage.push({ selection: curSelection, tiff });

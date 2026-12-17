@@ -207,8 +207,9 @@ Two Vitest projects (`vitest.config.js`):
 - Prefer `test()` — a couple of upstream `it()` calls remain in `tests/layers/image-layer.spec.js`. `describe`/`test`/`expect` are globals.
 - A change that affects rendering, loading or the public API needs coverage.
 - **Never weaken, skip or delete a test to get green.** Fix the cause.
-- Unit fixtures live in `tests/loaders/fixtures/` (a 3-channel OME-TIFF, an
-  OME-Zarr v0.4 and v0.5 store, a multi-TIFF set, a bioformats-zarr store).
+- Unit fixtures live in `tests/loaders/fixtures/` (a 3-channel OME-TIFF, a
+  tiled LZW-compressed pyramid whose resolutions are SubIFDs, an OME-Zarr v0.4
+  and v0.5 store, a multi-TIFF set, a bioformats-zarr store).
   Regenerate the JSON stores with `scripts/directory-to-memory-store.mjs`.
 
 ### Render suite
@@ -265,6 +266,10 @@ dev-only `chore(deps)` passes.
   `shape`, `labels`, `dtype`, `tileSize` and `meta` (photometric
   interpretation, physical sizes). `isInterleaved(shape)` (last dim 3 or 4)
   routes to the `BitmapLayer` path; everything else goes through `XRLayer`.
+- **TIFF tags are deferred (geotiff 3).** `fileDirectory` is a tag map read
+  through `getValue(tag)` (throws when deferred) or `await loadValue(tag)`;
+  `SubIFDs`, `ImageDescription`, `TileOffsets` and `StripOffsets` are deferred.
+  Pyramid levels are read with `tiff.parser.parseFileDirectoryAt(offset)`.
 - **Tile path.** `MultiscaleImageLayer` is a `TileLayer` (zoom-inverted index)
   plus a background `ImageLayer` of the lowest resolution — so a failing tile
   fetch does not blank the canvas; tile failures surface via `onTileError`.
@@ -385,9 +390,6 @@ the last pass (kept here so the next upgrade does not rediscover them):
 - **`@math.gl/core` 5** duplicates the library: deck.gl 9.4 pins `^4.1.0`.
 - **vitest 5** is refused by `@deck.gl/test-utils` 9.4 (`vitest@^4.0.18`
   peer); it moves with deck.gl 10.
-- **geotiff 3** removed the interior-IFD API (`parseFileDirectoryAt`, the old
-  `GeoTIFFImage` constructor) that indexed OME-TIFF support is built on — a
-  loader rewrite, not a bump.
 - **typescript 7** ships no compiler API (`.d.ts` bundling fails) and `unbuild`
   3 peers on `^5.9.2`.
 - **Biome 2** reformats Markdown and reorders imports across the tree and adds

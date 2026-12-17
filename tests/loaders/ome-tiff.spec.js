@@ -1,3 +1,4 @@
+import { Pool } from 'geotiff';
 import { expect, test } from 'vitest';
 import { loadOmeTiff } from '../../src/loaders/tiff';
 import { loadSingleFileOmeTiff } from '../../src/loaders/tiff/singlefile-ome-tiff';
@@ -7,6 +8,10 @@ import * as url from 'node:url';
 
 const __dirname = url.fileURLToPath(path.dirname(import.meta.url));
 const FIXTURE = path.resolve(__dirname, './fixtures/multi-channel.ome.tif');
+const PYRAMID_FIXTURE = path.resolve(
+  __dirname,
+  './fixtures/pyramid-lzw.ome.tif'
+);
 
 function testPixelSource(expect, data) {
   expect(data.length).toBe(1);
@@ -55,4 +60,41 @@ test('Correct OME-XML.', async () => {
   expect(Pixels.Type).toBe('int8');
   expect(Pixels.Channels.length).toBe(3);
   expect(Pixels.Channels[0].SamplesPerPixel).toBe(1);
+});
+
+test('Resolves pyramid levels stored in SubIFDs.', async () => {
+  const [{ data }] = await loadSingleFileOmeTiff(`file://${PYRAMID_FIXTURE}`);
+  expect(data.length).toBe(2);
+  expect(data[0].shape).toEqual([1, 1, 3, 32, 32]);
+  expect(data[1].shape).toEqual([1, 1, 3, 16, 16]);
+});
+
+test('Decodes LZW-compressed tiles at each pyramid level.', async () => {
+  const { data } = await loadOmeTiff(`file://${PYRAMID_FIXTURE}`);
+  const selection = { c: 1, z: 0, t: 0 };
+  const full = await data[0].getRaster({ selection });
+  const downsampled = await data[1].getRaster({ selection });
+
+  expect(full.width).toBe(32);
+  expect(full.height).toBe(32);
+  expect(full.data[0]).toBe(30);
+  expect(downsampled.width).toBe(16);
+  expect(downsampled.height).toBe(16);
+  expect(downsampled.data[0]).toBe(30);
+});
+
+test('Rejects a prebuilt source from an older geotiff.', async () => {
+  const legacySource = { ifdRequests: [], source: null };
+  await expect(loadOmeTiff('', { source: legacySource })).rejects.toThrow(
+    /geotiff 3/
+  );
+});
+
+test('Decodes through a geotiff Pool bound to the tile parameters.', async () => {
+  const pool = new Pool(0);
+  const { data } = await loadOmeTiff(`file://${PYRAMID_FIXTURE}`, { pool });
+  const raster = await data[0].getRaster({ selection: { c: 1, z: 0, t: 0 } });
+
+  expect(raster.data[0]).toBe(30);
+  await pool.destroy();
 });

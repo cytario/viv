@@ -40,7 +40,8 @@ export function createOffsetsProxy(tiff: GeoTIFF, offsets: number[]) {
         // Manually add ifdRequest to tiff if missing and we have an offset.
         if (!(index in target.ifdRequests) && index in offsets) {
           const offset = offsets[index];
-          target.ifdRequests[index] = target.parseFileDirectoryAt(offset);
+          target.ifdRequests[index] =
+            target.parser.parseFileDirectoryAt(offset);
         }
         return target.getImage(index);
       };
