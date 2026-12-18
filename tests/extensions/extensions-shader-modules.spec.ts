@@ -1,13 +1,4 @@
 import { describe, expect, test } from 'vitest';
-
-import {
-  EXPECTED_COLOR_PALETTE_FS_3_CHANNELS,
-  EXPECTED_COLOR_PALETTE_INJECT_DECKGL_MUTATE_COLOR,
-  EXPECTED_LENS_FS_3_CHANNELS,
-  EXPECTED_LENS_INJECT_DECKGL_MUTATE_COLOR,
-  EXPECTED_LENS_INJECT_MAIN_END
-} from './fixtures/extensions-shader-modules.fixtures';
-
 import AdditiveColormap3DBaseExtension from '../../src/extensions/additive-colormap-3d-extensions/base-extension';
 import AdditiveColormapExtension from '../../src/extensions/additive-colormap-extension/additive-colormap-extension';
 import ColorPalette3DBaseExtension from '../../src/extensions/color-palette-3d-extensions/base-extension';
@@ -17,6 +8,13 @@ import {
   type VivLayer,
   VivLayerExtension
 } from '../../src/extensions/viv-shader-assembler';
+import {
+  EXPECTED_COLOR_PALETTE_FS_3_CHANNELS,
+  EXPECTED_COLOR_PALETTE_INJECT_DECKGL_MUTATE_COLOR,
+  EXPECTED_LENS_FS_3_CHANNELS,
+  EXPECTED_LENS_INJECT_DECKGL_MUTATE_COLOR,
+  EXPECTED_LENS_INJECT_MAIN_END
+} from './fixtures/extensions-shader-modules.fixtures';
 import { assertValidGLSL, wrapSnippet } from './glsl-test-helpers';
 
 // Minimal stub "layer-like" class, sufficient for getShaders tests.

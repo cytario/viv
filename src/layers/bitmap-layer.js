@@ -2,7 +2,7 @@ import { COORDINATE_SYSTEM, CompositeLayer } from '@deck.gl/core';
 import { BitmapLayer as BaseBitmapLayer } from '@deck.gl/layers';
 import { GL } from '@luma.gl/constants';
 import { Model } from '@luma.gl/engine';
-import { VivShaderAssembler, expandShaderModule } from '../extensions/index';
+import { expandShaderModule, VivShaderAssembler } from '../extensions/index';
 import { addAlpha } from './utils';
 
 const PHOTOMETRIC_INTERPRETATIONS = {
@@ -104,7 +104,7 @@ const getPreparedImage = img => {
 };
 
 class BitmapLayerWrapper extends BaseBitmapLayer {
-  _getModel(gl) {
+  _getModel(_gl) {
     const { photometricInterpretation, transparentColorInHook } = this.props;
     // This is a port to the GPU of a subset of https://github.com/geotiffjs/geotiff.js/blob/master/src/rgb.js
     // Safari was too slow doing this off of the GPU and it is noticably faster on other browsers as well.

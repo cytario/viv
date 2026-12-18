@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest';
 import {
-  ImageLayer,
-  MultiscaleImageLayer,
-  type PixelSource,
   getChannelStats,
+  ImageLayer,
   loadOmeTiff,
-  loadOmeZarrFromStore
+  loadOmeZarrFromStore,
+  MultiscaleImageLayer,
+  type PixelSource
 } from '../../src/index';
 import { createStoreFromMapContents } from '../loaders/base64-store';
 import tiffUrl from '../loaders/fixtures/multi-channel.ome.tif?url';

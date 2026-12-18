@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { expect, test } from 'vitest';
 import { OverviewLayer } from '../../src/layers/index';
 import {
   DETAIL_VIEW_ID,

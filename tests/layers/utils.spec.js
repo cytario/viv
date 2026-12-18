@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { DTYPE_VALUES } from '../../src/constants/index';
 import {
   range,
   renderSubLayers
@@ -10,8 +11,6 @@ import {
   sizeToMeters,
   snapValue
 } from '../../src/layers/utils';
-
-import { DTYPE_VALUES } from '../../src/constants/index';
 import { getRenderingAttrs } from '../../src/layers/xr-layer/utils';
 
 const dtypes = Object.keys(DTYPE_VALUES);

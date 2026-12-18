@@ -1,10 +1,9 @@
-import { expect, test } from 'vitest';
-import { load } from '../../src/loaders/zarr/bioformats-zarr';
-import { FileSystemStore } from './common';
-
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as url from 'node:url';
+import { expect, test } from 'vitest';
+import { load } from '../../src/loaders/zarr/bioformats-zarr';
+import { FileSystemStore } from './common';
 
 const __dirname = url.fileURLToPath(path.dirname(import.meta.url));
 const FIXTURE = path.resolve(__dirname, './fixtures/bioformats-zarr');

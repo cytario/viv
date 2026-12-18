@@ -1,8 +1,7 @@
 import * as zarr from 'zarrita';
+import type { Labels } from '../../../types/index';
 import type { OmeXml } from '../../omexml';
 import { getLabels, isInterleaved, prevPowerOf2 } from '../../utils';
-
-import type { Labels } from '../../../types/index';
 import type { Axis, RootAttrs } from '../ome-zarr';
 
 /*

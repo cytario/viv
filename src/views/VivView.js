@@ -49,10 +49,7 @@ export default class VivView {
 
   /**
    * Create a layer for this instance.
-   * @param {Object} args
-   * @param {Object<string,Object>} args.viewStates ViewStates for all current views.
-   * @param {Object} args.props Props for this instance.
    * @returns {Layer} Instance of a layer.
    */
-  getLayers({ viewStates, props }) {}
+  getLayers() {}
 }

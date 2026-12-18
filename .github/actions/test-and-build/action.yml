@@ -13,8 +13,8 @@ runs:
       shell: bash
       env:
         # Only Playwright drives a browser; skip Puppeteer's Chrome download.
-        PUPPETEER_SKIP_DOWNLOAD: '1'
-        HUSKY: '0'
+        PUPPETEER_SKIP_DOWNLOAD: "1"
+        HUSKY: "0"
       run: npm ci
 
     - name: Cache Playwright browsers

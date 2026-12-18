@@ -14,7 +14,7 @@ test('VolumeLayer - generateLayerTests', () => {
   });
   const testCases = generateLayerTests({
     Layer: VolumeLayer,
-    assert: (value, msg) => expect(value).toBeTruthy(),
+    assert: (value, _msg) => expect(value).toBeTruthy(),
     sampleProps: {
       contrastLimits: [
         [0, 10],

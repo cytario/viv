@@ -1,10 +1,9 @@
+import * as path from 'node:path';
+import * as url from 'node:url';
 import { Pool } from 'geotiff';
 import { expect, test } from 'vitest';
 import { loadOmeTiff } from '../../src/loaders/tiff';
 import { loadSingleFileOmeTiff } from '../../src/loaders/tiff/singlefile-ome-tiff';
-
-import * as path from 'node:path';
-import * as url from 'node:url';
 
 const __dirname = url.fileURLToPath(path.dirname(import.meta.url));
 const FIXTURE = path.resolve(__dirname, './fixtures/multi-channel.ome.tif');

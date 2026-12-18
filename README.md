@@ -51,9 +51,9 @@ More details and related work can be found in our paper and original [preprint](
 
 ## 💻 Related Software
 
-| Description |
-|-------------|
-| [**Avivator**](http://avivator.gehlenborglab.org) — A lightweight viewer for local and remote datasets, maintained upstream. |
+| Description                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Avivator**](http://avivator.gehlenborglab.org) — A lightweight viewer for local and remote datasets, maintained upstream.                                                                                                                                                  |
 | [**Vizarr**](https://github.com/hms-dbmi/vizarr) — A minimal, purely client-side program for viewing OME-NGFF and other Zarr-based images, with a Python backend via [imjoy-rpc](https://github.com/imjoy-team/imjoy-rpc) for embedding in Jupyter or Google Colab Notebooks. |
 
 ## 💥 In Action
@@ -61,7 +61,7 @@ More details and related work can be found in our paper and original [preprint](
 - [Vitessce](http://vitessce.io) visualization framework
 - HuBMAP Common Coordination Framework Exploration User Interface ([CCF EUI](https://github.com/hubmapconsortium/ccf-ui))
 - OME-Blog [OME-NGFF](https://blog.openmicroscopy.org/file-formats/community/2020/11/04/zarr-data/) and
-[OME-NGFF HCS](https://blog.openmicroscopy.org/file-formats/community/2020/12/01/zarr-hcs/) announcements
+  [OME-NGFF HCS](https://blog.openmicroscopy.org/file-formats/community/2020/12/01/zarr-hcs/) announcements
 - ImJoy [I2K Tutorial](https://imjoy.io/docs/#/i2k_tutorial?id=open-integration-with-imjoy)
 - Galaxy Project includes Avivator as [default viewer for OME-TIFF files](https://docs.galaxyproject.org/en/release_21.05/releases/21.05_announce_user.html#new-datatypes)
 - 10x Genomics uses Viv in their viewer for [Xenium In Situ Analysis Technology](https://www.10xgenomics.com/in-situ-technology): [demo](https://xenium.10xgenomics.com/?image=s3/10x.files/xenium/preview/hbreast/experiment.xenium&z=17&cell_f=true&cell_c=groups)

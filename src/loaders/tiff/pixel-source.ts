@@ -1,7 +1,4 @@
 import type { GeoTIFFImage, Pool } from 'geotiff';
-import { SIGNAL_ABORTED, getImageSize, isInterleaved } from '../utils';
-import type { TypedArray } from '../zarr/lib/utils';
-
 import type {
   Labels,
   PixelData,
@@ -12,6 +9,8 @@ import type {
   SupportedDtype,
   TileSelection
 } from '../../types/index';
+import { getImageSize, isInterleaved, SIGNAL_ABORTED } from '../utils';
+import type { TypedArray } from '../zarr/lib/utils';
 
 type ReadRastersOptions = NonNullable<
   Parameters<GeoTIFFImage['readRasters']>[0]

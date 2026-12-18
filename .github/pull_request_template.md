@@ -3,8 +3,11 @@
 Fixes #
 <!-- For other PRs without open issue -->
 #### Background
+
 <!-- For all the PRs -->
 #### Change List
+
 -
 #### Checklist
- - [ ] Update [JSdoc types](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html) if there is any API change.
+
+- [ ] Update [JSdoc types](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html) if there is any API change.

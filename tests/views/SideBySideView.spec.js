@@ -1,5 +1,5 @@
 import { PolygonLayer } from '@deck.gl/layers';
-import { describe, expect, test } from 'vitest';
+import { expect, test } from 'vitest';
 import { ImageLayer, MultiscaleImageLayer } from '../../src/layers/index';
 import { SideBySideView } from '../../src/views';
 import { defaultArguments, generateViewTests } from './VivView.spec';

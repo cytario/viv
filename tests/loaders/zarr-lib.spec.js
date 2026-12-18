@@ -1,10 +1,9 @@
+import * as path from 'node:path';
+import * as url from 'node:url';
 import { expect, test } from 'vitest';
 import { getIndexer } from '../../src/loaders/zarr/lib/indexer';
 import { loadMultiscales } from '../../src/loaders/zarr/lib/utils';
 import { FileSystemStore } from './common';
-
-import * as path from 'node:path';
-import * as url from 'node:url';
 
 const __dirname = url.fileURLToPath(path.dirname(import.meta.url));
 const FIXTURE = path.resolve(__dirname, './fixtures/bioformats-zarr');

@@ -1,10 +1,8 @@
-import { fromFile } from 'geotiff';
-import { expect, test } from 'vitest';
-
-import { createOffsetsProxy } from '../../src/loaders/tiff/lib/proxies';
-
 import * as path from 'node:path';
 import * as url from 'node:url';
+import { fromFile } from 'geotiff';
+import { expect, test } from 'vitest';
+import { createOffsetsProxy } from '../../src/loaders/tiff/lib/proxies';
 
 const __dirname = url.fileURLToPath(path.dirname(import.meta.url));
 const FIXTURE = path.resolve(__dirname, './fixtures/multi-channel.ome.tif');

@@ -1,9 +1,8 @@
 import { COORDINATE_SYSTEM } from '@deck.gl/core';
 import { PolygonLayer } from '@deck.gl/layers';
 import { makeBoundingBox } from '../layers/index';
-
-import VivView from './VivView';
 import { getImageLayer, getVivId } from './utils';
+import VivView from './VivView';
 
 /** Effective orthographic zoom; deck.gl v9+ may store it in zoomX/zoomY instead of zoom. */
 function getViewZoom({ zoom, zoomX, zoomY } = {}) {

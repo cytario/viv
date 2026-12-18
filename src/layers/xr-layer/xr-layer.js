@@ -5,7 +5,7 @@ import { COORDINATE_SYSTEM, Layer, picking, project32 } from '@deck.gl/core';
 import { GL } from '@luma.gl/constants';
 import { Geometry, Model } from '@luma.gl/engine';
 import { MAX_CHANNELS } from '../../constants/index';
-import { VivShaderAssembler, expandShaderModule } from '../../extensions/index';
+import { expandShaderModule, VivShaderAssembler } from '../../extensions/index';
 import { normalizeTextureBindings, padContrastLimits } from '../utils';
 import channels from './shader-modules/channel-intensity';
 import { getRenderingAttrs } from './utils';
@@ -151,7 +151,9 @@ class XRLayer extends Layer {
     super.finalizeState();
 
     if (this.state.textures) {
-      Object.values(this.state.textures).forEach(tex => tex?.delete());
+      for (const tex of Object.values(this.state.textures)) {
+        tex?.delete();
+      }
     }
   }
 
@@ -323,7 +325,9 @@ class XRLayer extends Layer {
       textures[`channel${i}`] = null;
     }
     if (this.state.textures) {
-      Object.values(this.state.textures).forEach(tex => tex?.delete());
+      for (const tex of Object.values(this.state.textures)) {
+        tex?.delete();
+      }
     }
     if (
       channelData &&

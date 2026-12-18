@@ -1,8 +1,7 @@
-import { apply_transparent_color } from '../shader-utils';
-import { VivLayerExtension } from '../viv-shader-assembler';
-
 // This file is generated via `packages/extensions/prepare.mjs`
 import * as cmaps from '../generated-colormaps';
+import { apply_transparent_color } from '../shader-utils';
+import { VivLayerExtension } from '../viv-shader-assembler';
 
 /**
  * A utility to create a Deck.gl shader module for a `glsl-colormap`.
@@ -70,6 +69,8 @@ const AdditiveColormapExtension = class extends VivLayerExtension {
   // we could just use `LayerExtension.getShaders()` as before here
   getVivShaderTemplates() {
     const name = this?.props?.colormap || defaultProps.colormap.value;
+    // runtime lookup into the generated colormap registry; tree shaking does not apply
+    // biome-ignore lint/performance/noDynamicNamespaceImportAccess: name comes from layer props
     const apply_cmap = cmaps[name];
     if (!apply_cmap) {
       throw Error(`No colormap named ${name} found in registry`);

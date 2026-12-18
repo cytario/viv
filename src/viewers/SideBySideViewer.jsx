@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { ColorPaletteExtension } from '../extensions/index';
 import {
+  getDefaultInitialViewState,
   SCALEBAR_VIEW_ID,
   ScaleBarView,
-  SideBySideView,
-  getDefaultInitialViewState
+  SideBySideView
 } from '../views/index';
 import VivViewer from './VivViewer';
 

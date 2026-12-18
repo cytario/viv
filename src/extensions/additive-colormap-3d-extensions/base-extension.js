@@ -50,6 +50,8 @@ const BaseExtension = class extends VivLayerExtension {
 
   getVivShaderTemplates() {
     const name = this?.props?.colormap || defaultProps.colormap.value;
+    // runtime lookup into the generated colormap registry; tree shaking does not apply
+    // biome-ignore lint/performance/noDynamicNamespaceImportAccess: name comes from layer props
     const apply_cmap = cmaps[name];
     return {
       modules: [colormapModuleFactory3D(name, apply_cmap)]

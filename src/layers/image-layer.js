@@ -1,7 +1,7 @@
 import { COORDINATE_SYSTEM, CompositeLayer } from '@deck.gl/core';
 import { MAX_CHANNELS } from '../constants/index';
 import { ColorPaletteExtension } from '../extensions/index';
-import { SIGNAL_ABORTED, isInterleaved } from '../loaders/index';
+import { isInterleaved, SIGNAL_ABORTED } from '../loaders/index';
 import BitmapLayer from './bitmap-layer';
 import XRLayer from './xr-layer/xr-layer';
 

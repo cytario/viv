@@ -1,33 +1,4 @@
 export {
-  MultiscaleImageLayer,
-  ImageLayer,
-  ScaleBarLayer,
-  XRLayer,
-  XR3DLayer,
-  OverviewLayer,
-  VolumeLayer,
-  BitmapLayer
-} from './layers/index';
-
-export {
-  VivViewer,
-  PictureInPictureViewer,
-  SideBySideViewer,
-  VolumeViewer
-} from './viewers/index';
-
-export {
-  VivView,
-  OverviewView,
-  DetailView,
-  SideBySideView,
-  VolumeView,
-  getDefaultInitialViewState,
-  DETAIL_VIEW_ID,
-  OVERVIEW_VIEW_ID
-} from './views/index';
-
-export {
   COLORMAPS,
   DEFAULT_COLOR_OFF,
   DEFAULT_FONT_FAMILY,
@@ -38,11 +9,18 @@ export {
   VIV_CHANNEL_INDEX_PLACEHOLDER,
   VIV_PLANE_INDEX_PLACEHOLDER
 } from './constants/index';
-
 export * from './extensions/index';
-
+export {
+  BitmapLayer,
+  ImageLayer,
+  MultiscaleImageLayer,
+  OverviewLayer,
+  ScaleBarLayer,
+  VolumeLayer,
+  XR3DLayer,
+  XRLayer
+} from './layers/index';
 export * from './loaders/index';
-
 export type {
   Color,
   Labels,
@@ -56,3 +34,19 @@ export type {
   TileSelection,
   Viv
 } from './types/index';
+export {
+  PictureInPictureViewer,
+  SideBySideViewer,
+  VivViewer,
+  VolumeViewer
+} from './viewers/index';
+export {
+  DETAIL_VIEW_ID,
+  DetailView,
+  getDefaultInitialViewState,
+  OVERVIEW_VIEW_ID,
+  OverviewView,
+  SideBySideView,
+  VivView,
+  VolumeView
+} from './views/index';

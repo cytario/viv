@@ -5,11 +5,9 @@ import {
   VIV_PLANE_INDEX_PLACEHOLDER
 } from '../../src/constants/index';
 import {
-  VivShaderAssembler,
-  expandShaderModule
+  expandShaderModule,
+  VivShaderAssembler
 } from '../../src/extensions/viv-shader-assembler';
-import { assertValidGLSL, wrapSnippet } from './glsl-test-helpers';
-
 import channelIntensity3D from '../../src/layers/xr-3d-layer/shader-modules/channel-intensity-3d';
 import fragmentUniforms3D from '../../src/layers/xr-3d-layer/shader-modules/fragment-uniforms-3d';
 // These JS modules export plain objects whose types don't exactly match
@@ -17,6 +15,7 @@ import fragmentUniforms3D from '../../src/layers/xr-3d-layer/shader-modules/frag
 // is safe -- expandShaderModule only reads keys/values, it doesn't validate
 // them against the union.
 import channelIntensity from '../../src/layers/xr-layer/shader-modules/channel-intensity';
+import { assertValidGLSL, wrapSnippet } from './glsl-test-helpers';
 
 const I = VIV_CHANNEL_INDEX_PLACEHOLDER;
 const P = VIV_PLANE_INDEX_PLACEHOLDER;

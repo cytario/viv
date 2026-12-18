@@ -1,8 +1,7 @@
-import resolve from '@rollup/plugin-node-resolve';
-import sucrase from '@rollup/plugin-sucrase';
-
 import * as path from 'node:path';
 import * as url from 'node:url';
+import resolve from '@rollup/plugin-node-resolve';
+import sucrase from '@rollup/plugin-sucrase';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 

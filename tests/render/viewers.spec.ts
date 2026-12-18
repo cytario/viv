@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest';
+import type { PixelSource } from '../../src/index';
 import {
   PictureInPictureViewer,
   SideBySideViewer,
   VolumeViewer
 } from '../../src/index';
-import type { PixelSource } from '../../src/index';
 import { pyramidSource, rasterSource, volumeSource } from './harness/sources';
 import { expectNoViewerFaults, mountViewer } from './harness/viewer';
 
