@@ -1,18 +1,17 @@
-import { fromString } from '../omexml';
-import { assert } from '../utils';
-
 import type GeoTIFF from 'geotiff';
 import type { Pool } from 'geotiff';
 import type { DimensionOrder, OmeXml } from '../omexml';
+import { fromString } from '../omexml';
+import { assert } from '../utils';
 import { createOmeImageIndexerFromResolver } from './lib/indexers';
 import {
-  type OmeTiffDims,
-  type OmeTiffSelection,
   createGeoTiff,
   extractAxesFromPixels,
   extractPhysicalSizesfromPixels,
   getShapeForBinaryDownsampleLevel,
   getTiffTileSize,
+  type OmeTiffDims,
+  type OmeTiffSelection,
   parsePixelDataType
 } from './lib/utils';
 import TiffPixelSource from './pixel-source';

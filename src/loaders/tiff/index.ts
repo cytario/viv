@@ -1,16 +1,14 @@
-import { addDecoder, fromBlob } from 'geotiff';
 import type { GeoTIFF, Pool } from 'geotiff';
-
+import { addDecoder, fromBlob } from 'geotiff';
+import type { OmeXml } from '../omexml';
 import LZWDecoder from './lib/lzw-decoder';
 import {
+  createGeoTiff,
   type OmeTiffDims,
   type OmeTiffSelection,
-  createGeoTiff,
   parseFilename
 } from './lib/utils';
-
-import type { OmeXml } from '../omexml';
-import { type MultiTiffImage, load as loadMulti } from './multi-tiff';
+import { load as loadMulti, type MultiTiffImage } from './multi-tiff';
 import { loadMultifileOmeTiff } from './multifile-ome-tiff';
 import type TiffPixelSource from './pixel-source';
 import { loadSingleFileOmeTiff } from './singlefile-ome-tiff';

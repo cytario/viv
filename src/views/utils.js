@@ -1,11 +1,10 @@
 import { Matrix4 } from '@math.gl/core';
-import { getImageSize } from '../loaders/index';
-
 import {
+  getPhysicalSizeScalingMatrix,
   ImageLayer,
-  MultiscaleImageLayer,
-  getPhysicalSizeScalingMatrix
+  MultiscaleImageLayer
 } from '../layers/index';
+import { getImageSize } from '../loaders/index';
 
 export function getVivId(id) {
   return `-#${id}#`;
@@ -25,9 +24,7 @@ export function getVivId(id) {
 export function getDefaultInitialViewState(
   loader,
   viewSize,
-  // biome-ignore lint/style/useDefaultParameterLast: Public API requires zoomBackOff to be the third parameter
   zoomBackOff = 0,
-  // biome-ignore lint/style/useDefaultParameterLast: Public API requires use3d to be the fourth parameter
   use3d = false,
   modelMatrix
 ) {

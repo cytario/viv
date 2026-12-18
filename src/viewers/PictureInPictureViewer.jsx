@@ -3,11 +3,11 @@ import { ColorPaletteExtension } from '../extensions/index';
 import {
   DETAIL_VIEW_ID,
   DetailView,
+  getDefaultInitialViewState,
   OVERVIEW_VIEW_ID,
   OverviewView,
   SCALEBAR_VIEW_ID,
-  ScaleBarView,
-  getDefaultInitialViewState
+  ScaleBarView
 } from '../views/index';
 import VivViewer from './VivViewer';
 

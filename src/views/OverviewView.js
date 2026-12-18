@@ -1,9 +1,8 @@
 import { Controller, OrthographicView } from '@deck.gl/core';
-import { OverviewLayer, makeBoundingBox } from '../layers/index';
+import { makeBoundingBox, OverviewLayer } from '../layers/index';
 import { getImageSize } from '../loaders/index';
-
-import VivView from './VivView';
 import { getVivId } from './utils';
+import VivView from './VivView';
 
 export const OVERVIEW_VIEW_ID = 'overview';
 

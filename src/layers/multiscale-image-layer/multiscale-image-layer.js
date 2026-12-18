@@ -1,12 +1,11 @@
 import { CompositeLayer } from '@deck.gl/core';
-import { GL } from '@luma.gl/constants';
 import { Matrix4 } from '@math.gl/core';
 
 import { ColorPaletteExtension } from '../../extensions/index';
 import {
-  SIGNAL_ABORTED,
   getImageSize,
-  isInterleaved
+  isInterleaved,
+  SIGNAL_ABORTED
 } from '../../loaders/index';
 import ImageLayer from '../image-layer';
 import MultiscaleImageLayerBase from './multiscale-image-layer-base';

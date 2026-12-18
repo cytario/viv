@@ -1,10 +1,10 @@
-import { fromBlob, fromFile, fromUrl } from 'geotiff';
 import type {
   BlockedSourceOptions,
   GeoTIFF,
   GeoTIFFImage,
   RemoteSourceOptions
 } from 'geotiff';
+import { fromBlob, fromFile, fromUrl } from 'geotiff';
 import type { DimensionOrder, OmeXml, PhysicalUnit } from '../../omexml';
 import { assert, DTYPE_LOOKUP, getLabels, prevPowerOf2 } from '../../utils';
 import type { MultiTiffImage } from '../multi-tiff';

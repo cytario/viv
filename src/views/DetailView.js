@@ -1,6 +1,6 @@
 import { OVERVIEW_VIEW_ID } from './OverviewView';
-import VivView from './VivView';
 import { getImageLayer } from './utils';
+import VivView from './VivView';
 
 export const DETAIL_VIEW_ID = 'detail';
 

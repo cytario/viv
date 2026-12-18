@@ -136,7 +136,7 @@ export function isInterleaved(shape: number[]) {
  * > getLabels(imgMeta.Pixels) === ['t', 'z', 'c', 'y', 'x']
  */
 type Sel<Dim extends string> =
-  Dim extends `${infer Z}${infer X}${infer A}${infer B}${infer C}`
+  Dim extends `${string}${string}${infer A}${infer B}${infer C}`
     ? [C, B, A]
     : never;
 export function getLabels(dimOrder: OmeXml[0]['Pixels']['DimensionOrder']) {

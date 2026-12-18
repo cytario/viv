@@ -1,10 +1,6 @@
-import {
-  VIV_CHANNEL_INDEX_PLACEHOLDER as I,
-  MAX_CHANNELS
-} from '../../constants/index';
-import { getDtypeValues } from '../utils';
-
+import { MAX_CHANNELS } from '../../constants/index';
 import { expandShaderModule } from '../../extensions/index';
+import { getDtypeValues } from '../utils';
 import fs from './xr-layer-fragment.glsl';
 import vs from './xr-layer-vertex.glsl';
 

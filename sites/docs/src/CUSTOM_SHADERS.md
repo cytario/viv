@@ -21,7 +21,7 @@ class MyExtension extends VivLayerExtension {
     super.updateState({ props, ...rest });
     const numChannels = this.getNumChannels();
     const myUniformBlock = {};
-    for (let i=0; i < numChannels; i++) {
+    for (let i = 0; i < numChannels; i++) {
       myUniformBlock[`color${i}`] = props.color[i];
     }
     for (const model of this.getModels()) {
@@ -136,6 +136,7 @@ Viv is migrating to deck.gl v9.2+ which requires Uniform Buffer Objects (UBO) in
 **The Challenge:**
 
 Unfortunately, luma.gl's uniform type system does not, as of this writing, support arrays in uniform declarations. This means we:
+
 - Cannot use: `uniform vec3 colors[NUM_CHANNELS];`
 - Must use: `uniform vec3 color0; uniform vec3 color1; uniform vec3 color2;` etc.
 
@@ -222,7 +223,7 @@ Viv supports a channel index placeholder for generating per-channel shader code.
 When using Viv layers together with `VivLayerExtension`:
 
 - **Layers** such as `XRLayer` and `XR3DLayer` own the actual channel/plane counts (via methods like `getNumChannels()` / `getNumPlanes()` and their props), create models, and select the shader assembler.
-- **Extensions** (subclasses of `VivLayerExtension`) provide shader *templates* via `getVivShaderTemplates()`, using placeholders in `uniformTypes` and shader code.
+- **Extensions** (subclasses of `VivLayerExtension`) provide shader _templates_ via `getVivShaderTemplates()`, using placeholders in `uniformTypes` and shader code.
 - `VivLayerExtension.getShaders()` is called with `this` bound to the layer; it reads `this.getNumChannels()` / `this.getNumPlanes()` and expands all modules using `expandShaderModule()`, so your shaders see concrete `color0`, `color1`, ..., plus `NUM_CHANNELS` / `NUM_PLANES` defines.
 - Extension methods like `updateState` or `draw` are also invoked with `this` as the layer; use `this.getNumChannels()` (or a layer prop such as `this.props.numChannels` if you set one) to know how many per-channel uniforms to provide, and populate `model.shaderInputs.setProps` with **only** the keys that match the expanded uniforms (e.g. `color0..color{N-1}`) to avoid \"uniform value not present\" warnings.
 

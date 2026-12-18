@@ -11,7 +11,7 @@ Two tiny SpatialData-derived OME-Zarr images for CI/tests. Both contain the same
 
 ## `blobs_image_v05.ome.zarr` (12KB / 5.4KB JSON)
 
-- **Format**: Zarr v3 with OME-NGFF v0.5-dev-spatialdata  
+- **Format**: Zarr v3 with OME-NGFF v0.5-dev-spatialdata
 - **Source**: SpatialData v0.6.1
 - **Size**: 3 channels × 12×12 pixels
 - **Use case**: Testing v0.5 compatibility

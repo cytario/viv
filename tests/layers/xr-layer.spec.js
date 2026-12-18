@@ -14,7 +14,7 @@ test('XRLayer', () => {
   });
   const testCases = generateLayerTests({
     Layer: XRLayer,
-    assert: (value, msg) => expect(value).toBeTruthy(),
+    assert: (value, _msg) => expect(value).toBeTruthy(),
     sampleProps: {
       bounds: [0, 0, 2, 2],
       contrastLimits: [[0, 10]],

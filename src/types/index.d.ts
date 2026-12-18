@@ -39,8 +39,7 @@ export interface PixelSourceMeta {
 }
 
 export type Labels<S extends string[]> =
-  | [...S, 'y', 'x']
-  | [...S, 'y', 'x', '_c'];
+  [...S, 'y', 'x'] | [...S, 'y', 'x', '_c'];
 
 export interface PixelSource<S extends string[]> {
   getRaster(sel: RasterSelection<S>): Promise<PixelData>;

@@ -1,7 +1,7 @@
 import { OrthographicView } from '@deck.gl/core';
 import { ScaleBarLayer } from '../layers/index';
-import VivView from './VivView';
 import { getVivId } from './utils';
+import VivView from './VivView';
 
 export const SCALEBAR_VIEW_ID = 'scalebar';
 
@@ -46,7 +46,7 @@ export default class ScaleBarView extends VivView {
   }
 
   getDeckGlView() {
-    const { id, height, width, x, y } = this;
+    const { id, height, width } = this;
     return new OrthographicView({
       id,
       controller: false, // Disable interaction on scale bar view
@@ -57,7 +57,7 @@ export default class ScaleBarView extends VivView {
     });
   }
 
-  filterViewState({ viewState }) {
+  filterViewState() {
     // Do not react to image view pan/zoom. Deck.gl v9+ OrthographicViewState may carry
     // zoomX / zoomY (and other fields) from the active view; spreading them here kept the
     // scale bar viewport zoomed, so Cartesian scale bar geometry drifted on screen.

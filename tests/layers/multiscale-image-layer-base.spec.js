@@ -20,7 +20,7 @@ test('MultiscaleImageLayerBase', async () => {
   });
   const testCases = generateLayerTests({
     Layer: MultiscaleImageLayerBase,
-    assert: (value, msg) => expect(value).toBeTruthy(),
+    assert: (value, _msg) => expect(value).toBeTruthy(),
     sampleProps: {
       contrastLimits: [[0, 10]],
       channelsVisible: [true],
@@ -74,7 +74,7 @@ test('MultiscaleImageLayerBaseBitmapLayer', async () => {
   });
   const testCases = generateLayerTests({
     Layer: MultiscaleImageLayerBase,
-    assert: (value, msg) => expect(value).toBeTruthy(),
+    assert: (value, _msg) => expect(value).toBeTruthy(),
     sampleProps: {
       getTileData,
       loader: [

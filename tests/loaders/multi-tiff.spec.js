@@ -1,10 +1,9 @@
+import * as path from 'node:path';
+import * as url from 'node:url';
 import { fromFile } from 'geotiff';
 import { expect, test } from 'vitest';
 import { loadMultiTiff } from '../../src/loaders/tiff';
 import { load } from '../../src/loaders/tiff/multi-tiff';
-
-import * as path from 'node:path';
-import * as url from 'node:url';
 
 const __dirname = url.fileURLToPath(path.dirname(import.meta.url));
 const CHANNEL_0_FIXTURE = path.resolve(

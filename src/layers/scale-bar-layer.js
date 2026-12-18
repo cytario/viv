@@ -1,8 +1,7 @@
 import { COORDINATE_SYSTEM, CompositeLayer } from '@deck.gl/core';
 import { LineLayer, TextLayer } from '@deck.gl/layers';
-import { makeBoundingBox, range, sizeToMeters, snapValue } from './utils';
-
 import { DEFAULT_FONT_FAMILY } from '../constants/index';
+import { makeBoundingBox, range, sizeToMeters, snapValue } from './utils';
 
 const defaultProps = {
   pickable: { type: 'boolean', value: true, compare: true },

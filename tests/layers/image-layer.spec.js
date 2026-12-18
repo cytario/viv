@@ -17,7 +17,7 @@ describe('ImageLayer', () => {
     });
     const testCases = generateLayerTests({
       Layer: ImageLayer,
-      assert: (value, msg) => expect(value).toBeTruthy(),
+      assert: (value, _msg) => expect(value).toBeTruthy(),
       props: {
         contrastLimits: [
           [0, 10],

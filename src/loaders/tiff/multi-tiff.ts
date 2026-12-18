@@ -2,10 +2,10 @@ import type { GeoTIFFImage, Pool } from 'geotiff';
 
 import { getMultiTiffIndexer } from './lib/indexers';
 import {
-  type OmeTiffSelection,
   getMultiTiffMeta,
   getMultiTiffMetadata,
-  getTiffTileSize
+  getTiffTileSize,
+  type OmeTiffSelection
 } from './lib/utils';
 import TiffPixelSource from './pixel-source';
 

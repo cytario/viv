@@ -30,17 +30,13 @@ import { GL } from '@luma.gl/constants';
 import { Geometry, Model } from '@luma.gl/engine';
 import { Matrix4 } from '@math.gl/core';
 import { Plane } from '@math.gl/culling';
-
-import fs from './xr-3d-layer-fragment.glsl';
-import vs from './xr-3d-layer-vertex.glsl';
-
 import { MAX_CHANNELS } from '../../constants/index';
 import {
   ColorPalette3DExtensions,
-  VivShaderAssembler,
   expandShaderModule,
   getDefaultPalette,
-  padColorsForUBO
+  padColorsForUBO,
+  VivShaderAssembler
 } from '../../extensions/index';
 import {
   getDtypeValues,
@@ -51,6 +47,8 @@ import {
 import channelIntensity3D from './shader-modules/channel-intensity-3d';
 import fragmentUniforms3D from './shader-modules/fragment-uniforms-3d';
 import vertexUniforms3D from './shader-modules/vertex-uniforms-3d';
+import fs from './xr-3d-layer-fragment.glsl';
+import vs from './xr-3d-layer-vertex.glsl';
 
 // biome-ignore format: Avoid reformatting to keep the rows clear
 const CUBE_STRIP = [
@@ -248,7 +246,9 @@ const XR3DLayer = class extends Layer {
     super.finalizeState();
 
     if (this.state.textures) {
-      Object.values(this.state.textures).forEach(tex => tex?.delete());
+      for (const tex of Object.values(this.state.textures)) {
+        tex?.delete();
+      }
     }
   }
 
@@ -524,7 +524,9 @@ const XR3DLayer = class extends Layer {
       textures[`volume${i}`] = null;
     }
     if (this.state.textures) {
-      Object.values(this.state.textures).forEach(tex => tex?.delete());
+      for (const tex of Object.values(this.state.textures)) {
+        tex?.delete();
+      }
     }
     if (
       channelData &&

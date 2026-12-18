@@ -9,7 +9,7 @@
 
 // To read this store, see code in tests/loaders/base64-store.ts
 
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 
 let inputDir = process.argv[2];

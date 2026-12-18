@@ -14,7 +14,7 @@ test('ScaleBarLayer', () => {
   });
   const testCases = generateLayerTests({
     Layer: ScaleBarLayer,
-    assert: (value, msg) => expect(value).toBeTruthy(),
+    assert: (value, _msg) => expect(value).toBeTruthy(),
     sampleProps: {
       viewState: { target: [2, 2, 0], zoom: 0, width: 4, height: 4 },
       unit: 'cm',

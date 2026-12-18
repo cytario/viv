@@ -28,18 +28,18 @@ multiplexed bioimaging datasets. Published to npm as `@cytario/viv`, MIT.
 
 ## Tech Stack
 
-| Layer       | Technology                                                               |
-| ----------- | ------------------------------------------------------------------------ |
-| Language    | TypeScript 5.9 (strict) + JavaScript (`.js`/`.jsx` with JSDoc types)     |
-| Rendering   | deck.gl ~9.4, luma.gl ~9.4, math.gl 4.1                                  |
+| Layer       | Technology                                                                     |
+| ----------- | ------------------------------------------------------------------------------ |
+| Language    | TypeScript 5.9 (strict) + JavaScript (`.js`/`.jsx` with JSDoc types)           |
+| Rendering   | deck.gl ~9.4, luma.gl ~9.4, math.gl 4.1                                        |
 | Formats     | OME-TIFF (`geotiff`), OME-NGFF v0.4/v0.5 (`zarrita`), LZW (`lzw-tiff-decoder`) |
-| Validation  | zod 4 (OME-XML schema in `src/loaders/omexml.ts`)                        |
-| Build       | unbuild 3 (rollup), `.d.ts` bundling, ESM-only                            |
-| Docs        | documentation.js + rollup over `sites/docs/`                              |
-| Lint/format | Biome 1.9 (`biome ci .`)                                                  |
-| Tests       | Vitest 4 — `unit` (jsdom) and `render` (headless Chromium, WebGL2)       |
-| Release     | semantic-release 26, npm trusted publishing (OIDC), GitHub releases       |
-| CI/CD       | GitHub Actions, Node 26, composite action `.github/actions/test-and-build` |
+| Validation  | zod 4 (OME-XML schema in `src/loaders/omexml.ts`)                              |
+| Build       | unbuild 3 (rollup), `.d.ts` bundling, ESM-only                                 |
+| Docs        | documentation.js + rollup over `sites/docs/`                                   |
+| Lint/format | Biome 1.9 (`biome ci .`)                                                       |
+| Tests       | Vitest 4 — `unit` (jsdom) and `render` (headless Chromium, WebGL2)             |
+| Release     | semantic-release 26, npm trusted publishing (OIDC), GitHub releases            |
+| CI/CD       | GitHub Actions, Node 26, composite action `.github/actions/test-and-build`     |
 
 ---
 
@@ -171,7 +171,7 @@ excluded from Biome file formatting (but keep valid JSON).
 ### Comments
 
 - Default to **no comments**. Well-named identifiers carry the meaning. Only
-  add one when the *why* is non-obvious (a GPU/luma workaround, a subtle
+  add one when the _why_ is non-obvious (a GPU/luma workaround, a subtle
   invariant, shader text-processing that would surprise a reader).
 - One short line in most cases. Never restate what the code says, never write
   multi-paragraph commentary.
@@ -199,9 +199,9 @@ excluded from Biome file formatting (but keep valid JSON).
 
 Two Vitest projects (`vitest.config.js`):
 
-| Project  | Environment                              | Scope                                   |
-| -------- | ---------------------------------------- | --------------------------------------- |
-| `unit`   | jsdom + `vitest-canvas-mock`             | `tests/**` except `tests/render/**`     |
+| Project  | Environment                                  | Scope                               |
+| -------- | -------------------------------------------- | ----------------------------------- |
+| `unit`   | jsdom + `vitest-canvas-mock`                 | `tests/**` except `tests/render/**` |
 | `render` | headless Chromium, real WebGL2 (SwiftShader) | `tests/render/**`                   |
 
 - Prefer `test()` — a couple of upstream `it()` calls remain in `tests/layers/image-layer.spec.js`. `describe`/`test`/`expect` are globals.
@@ -215,7 +215,7 @@ Two Vitest projects (`vitest.config.js`):
 ### Render suite
 
 The render suite is the **compatibility gate for the rendering stack** (deck.gl,
-luma.gl, the shader toolchain). It asserts what a frame *does* — a layer drew,
+luma.gl, the shader toolchain). It asserts what a frame _does_ — a layer drew,
 an error surfaced — never pixel-identical output, so a dependency bump does not
 turn into a re-baselining exercise.
 
@@ -292,13 +292,13 @@ semantic-release runs on push to `main` (`.releaserc.json`,
 repository merges with merge commits, not squashes, so every commit in a PR
 counts. Version → bump:
 
-| Commit                                                                      | Release                    |
-| --------------------------------------------------------------------------- | -------------------------- |
-| `feat: …`                                                                   | **minor**                  |
-| `fix: …`, `perf: …`                                                         | **patch**                  |
-| `revert: …` carrying the `This reverts commit <sha>.` footer                  | **patch**                  |
-| any type with `!` (`feat!:`, `fix(api)!:`) or a `BREAKING CHANGE:` footer    | **major**                  |
-| `docs:`, `style:`, `chore:`, `refactor:`, `test:`, `build:`, `ci:`           | **nothing — hidden**       |
+| Commit                                                                    | Release              |
+| ------------------------------------------------------------------------- | -------------------- |
+| `feat: …`                                                                 | **minor**            |
+| `fix: …`, `perf: …`                                                       | **patch**            |
+| `revert: …` carrying the `This reverts commit <sha>.` footer              | **patch**            |
+| any type with `!` (`feat!:`, `fix(api)!:`) or a `BREAKING CHANGE:` footer | **major**            |
+| `docs:`, `style:`, `chore:`, `refactor:`, `test:`, `build:`, `ci:`        | **nothing — hidden** |
 
 Hidden types appear in **no** changelog and cut **no** release. Consequences:
 
@@ -357,7 +357,7 @@ Green means the whole gate; a failing check blocks merge whoever caused it.
 - One request = one PR. Cross-repo work that must ship together gets matched
   branch names.
 - PR titles: if a Plane ticket is in play, start with the ticket ID —
-  `[C-123]` brackets only on the PR that *closes* the ticket, bare/parenthesized
+  `[C-123]` brackets only on the PR that _closes_ the ticket, bare/parenthesized
   for references. If there is no ticket, use the Conventional-Commit summary.
 
 ### Worktrees

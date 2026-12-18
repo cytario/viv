@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { ColorPalette3DExtensions } from '../extensions/index';
-import { VolumeView, getDefaultInitialViewState } from '../views/index';
+import { getDefaultInitialViewState, VolumeView } from '../views/index';
 
 import VivViewer from './VivViewer';
 

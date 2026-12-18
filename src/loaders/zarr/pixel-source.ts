@@ -1,9 +1,5 @@
-import * as zarr from 'zarrita';
 import type { Slice } from 'zarrita';
-import { getImageSize, isInterleaved } from '../utils';
-import { getIndexer } from './lib/indexer';
-import type { ZarrArray } from './lib/utils';
-
+import * as zarr from 'zarrita';
 import type {
   Labels,
   PixelData,
@@ -13,6 +9,9 @@ import type {
   SupportedDtype,
   TileSelection
 } from '../../types/index';
+import { getImageSize, isInterleaved } from '../utils';
+import { getIndexer } from './lib/indexer';
+import type { ZarrArray } from './lib/utils';
 
 const DTYPE_LOOKUP = {
   u1: 'Uint8',
